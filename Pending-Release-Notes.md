@@ -14,8 +14,6 @@
 
   Added new `check-config` command to `chef-server-ctl` which only runs the configuration portion of the reconfigure cookbooks and preflight checks (see [INSERT DOCS LINK]).
 
-  Added `reindex-opc-piecewise` escript which allows the user to reindex a list of items or all items in a chef-object.
-
 - Upgrades:
 
   Veil: 0.3.0 -> 0.3.3.
