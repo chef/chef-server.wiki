@@ -4,31 +4,26 @@ Upgrading to Chef Infra Server 14 will require a reindex operation for most user
 
 Please see XXXXX for upgrade instructions.
 
-## Improvments
+## Improvements
 
 - Elasticsearch-based search indexing: Chef Infra Server now uses Elasticsearch as its search index. Solr and RabbitMQ, which supported the older search indexing pipeline, have been removed. Hosted Chef and some of Chef Infra Server's largest customers have already been using the Elasticsearch-based search indexing for some time. The simplified indexing pipeline should reduce the operational complexity of Chef Infra Server.
 
 - Erlang 22: All Erlang components now run on Erlang 22. This upgrade sets the groundwork for new features and bug fixes currently in development.
 
 - Improved Indexing Metrics: The /_stats API endpoint now returns metrics about search indexing. These new metrics should allow
-  us to better investigate problems that users report with search indexing.
+  us to more easily investigate problems that users report with search indexing.
 
-- Integration Testing: In Chef Server 13.2, we added a new integration testing pipeline. We've further improved this
-  pipeline, expanding the testing scenarios and improving the fidelity of the existing scenarios.
+- Integration Testing: In Chef Server 13.2, we added a new integration testing pipeline. We've further improved this pipeline, expanding the testing scenarios and improving the fidelity of the existing scenarios.
 
 - Added new `check-config` command to `chef-server-ctl` which only runs the configuration portion of the reconfigure cookbooks and preflight checks.
 
 ## Bug Fixes
 
-- Reduce API errors caused by a change to the HTTP library used
-  in Erchef. We are still investigating further sources of errors
-  from this library.
+- Reduce API errors caused by a change to the HTTP library used in Erchef. We are still investigating further sources of errors from this library.
 
-- Expand the cases where we can gracefully report errors that
-  result from a `chef-server-ctl reindex`.
+- Expand the cases where we can gracefully report errors that result from a `chef-server-ctl reindex`.
 
-- Fix a bug that prevented API Signing version 1.2 from working
-  with FIPS-enabled Chef Infra Servers.
+- Fix a bug that prevented API Signing version 1.2 from working with FIPS-enabled Chef Infra Servers.
 
 - Update Nginx ssl configuration format to avoid warnings in the log.
 
@@ -36,7 +31,7 @@ Please see XXXXX for upgrade instructions.
 
 ## Incompatibilities
 
-- The /controls endpoint now always returns HTTP 410 Gone. The /controls endpoint was used by Chef Client's audit mode. This feature was removed in Chef Client 15. In Chef Client 14, this change will produce a non-fatal error that results in the audit log being written to disk. The endpoint was disable as it requires RabbitMQ to work. The main consumer of this endpoint was Chef Analytics, which has been end-of-life since December 31, 2018.
+- The /controls API endpoint now always returns HTTP 410 Gone. The /controls API endpoint was used by Chef Infra Client's audit mode. This feature was removed in Chef Infra Client 15. In Chef Infra Client 14, this change will produce a non-fatal error that results in the audit log being written to disk. The endpoint was disable as it requires RabbitMQ to work. The main consumer of this endpoint was Chef Analytics, which has been end-of-life since December 31, 2018.
 
 - The Chef Server no longer sends data to Chef Analytics. Chef Analytics was declared end-of-life on December 31, 2018.
 
@@ -84,7 +79,3 @@ Please see XXXXX for upgrade instructions.
 * Seth Chisamore
 * IanMadd
 * Jay Mundrawala
-
-
-
-
