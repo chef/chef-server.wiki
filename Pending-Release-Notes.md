@@ -1,6 +1,6 @@
 ## Upgrade Notes
 
-Upgrading to Chef Infra Server 14 will require a reindex operation for most users. We expect this reindex operation to take on the order of XXX for XXX nodes. However, this estimate can be substantially impacted by the hardware your server is running on and the complexity of your Chef data.
+Upgrading to Chef Infra Server 14 will require a reindex operation for most users. We expect this reindex operation to take on the order of 2 minutes for 1000 nodes. However, this estimate can be substantially impacted by the hardware your server is running on and the complexity of your Chef data.
 
 Please see XXXXX for upgrade instructions.
 
