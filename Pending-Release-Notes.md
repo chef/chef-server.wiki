@@ -35,7 +35,7 @@ Please see XXXXX for upgrade instructions.
 
 - The Chef Server no longer sends data to Chef Analytics. Chef Analytics was declared end-of-life on December 31, 2018.
 
-- Chef Reporting's default configuration is incorrect for the new Elasticsearch-based indexing. Chef Reporting was declared end-of-life on December 31, 2018.
+- Chef Reporting is not supported. Chef Reporting was declared end-of-life on December 31, 2018.
 
 - The Chef Server will no longer send data to Chef Automate 1.x via the actions queue. The Chef Server still sends data to Chef Automate 2 and Chef Automate 1.x via the data-collector endpoint. Chef Automate 1.x was declared end-of-life on December 31, 2019.
 
