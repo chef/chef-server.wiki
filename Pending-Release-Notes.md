@@ -19,7 +19,7 @@ Please see XXXXX for upgrade instructions.
 
 ## Bug Fixes
 
-- Reduce API errors caused by a change to the HTTP library used in Erchef. We are still investigating further sources of errors from this library.
+- Reduce API errors caused by a change to the HTTP library used in Erchef.
 
 - Expand the cases where we can gracefully report errors that result from a `chef-server-ctl reindex`.
 
