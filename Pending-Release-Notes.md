@@ -21,7 +21,7 @@ Please see XXXXX for upgrade instructions.
 
 - Reduce API errors caused by a change to the HTTP library used in Erchef.
 
-- Expand the cases where we can gracefully report errors that result from a `chef-server-ctl reindex`.
+- Expand the cases where we can gracefully report errors that result from a `chef-server-ctl reindex` instead of failing early.
 
 - Fix a bug that prevented API Signing version 1.2 from working with FIPS-enabled Chef Infra Servers.
 
