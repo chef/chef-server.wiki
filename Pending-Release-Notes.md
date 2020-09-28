@@ -66,6 +66,7 @@ Please see XXXXX for upgrade instructions.
 * opscode-solr4 (4.10.4)
 * opscode-expander
 ## Contributors
+* Brian Dwyer
 * Thomas J. Gallen
 * rjhornsby
 * Prajakta Purohit
