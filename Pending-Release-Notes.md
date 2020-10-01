@@ -1,6 +1,6 @@
 ## Upgrade Notes
 
-Upgrading to Chef Infra Server 14 will require a reindexing operation for most users. We expect this reindexing operation to take an estimated 2 minutes for each 1000 nodes. However, this estimate can be substantially impacted by your server hardware and the complexity of your Chef data. We recommend having at least 10 GB of free disk space for the `/var/opt/opscode/` directory and more for existing PostgreSQL databases that are 1 TB. Learn more about [upgrading to Chef Infra Server 14](https://docs.chef.io/upgrade_server/).
+Upgrading to Chef Infra Server 14 will require a reindexing operation for most users. We expect this reindexing operation to take an estimated 2 minutes for each 1000 nodes. However, this estimate can be substantially impacted by your server hardware and the complexity of your Chef data. Generally the size of Elasticsearch indices is observed to be 1/10th of the Postgres database size. We recommend allowing for the extra space under the `/var` directory. Learn more about [upgrading to Chef Infra Server 14](https://docs.chef.io/upgrade_server/).
 
 ## Improvements
 
