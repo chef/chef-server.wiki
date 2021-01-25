@@ -1,9 +1,11 @@
-## New Features
--
-## Improvements
--
+## Mutual TLS Support
 
-## Bug Fixes
+Write some things here
+
+## Bug Fixes and Improvements
+
+- The server status endpoint now includes the version of the Chef Infra Server
+- The `supports` field in cookbook metadata can now include versions expressed with a major version only such as ```supports 'debian', '>= 7'```. Thanks for reporting this issue [@acondrat](https://github.com/acondrat)!
 
 ## Security
 
