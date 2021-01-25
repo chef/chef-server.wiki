@@ -13,6 +13,10 @@ Write some things here
 
 Ruby has been updated from 2.6.5 to 2.6.6 to resolve [CVE-2020-10663](https://www.ruby-lang.org/en/news/2020/03/19/json-dos-cve-2020-10663/) and [CVE-2020-10933](https://www.ruby-lang.org/en/news/2020/03/31/heap-exposure-in-socket-cve-2020-10933/)
 
+### Nokogiri
+
+Nokogiri has been updated from 1.10.10 to 1.11.1 to resolve [CVE-2020-26247](https://nvd.nist.gov/vuln/detail/CVE-2020-26247)
+
 ### OpenJDK
 
 The AdoptOpenJDK package has been updated from 11.0.7+10 to 11.0.9.1+1 to resolve the following CVEs:
