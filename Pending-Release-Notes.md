@@ -2,7 +2,27 @@
 -
 ## Improvements
 -
+
 ## Bug Fixes
--
-## Backward Incompatibilities
--
+
+## Security
+
+### Ruby
+
+Ruby has been updated from 2.6.5 to 2.6.6 to resolve [CVE-2020-10663](https://www.ruby-lang.org/en/news/2020/03/19/json-dos-cve-2020-10663/) and [CVE-2020-10933](https://www.ruby-lang.org/en/news/2020/03/31/heap-exposure-in-socket-cve-2020-10933/)
+
+### OpenJDK
+
+The AdoptOpenJDK package has been updated from 11.0.7+10 to 11.0.9.1+1 to resolve the following CVEs:
+  - [CVE-2020-14779](https://nvd.nist.gov/vuln/detail/CVE-2020-14779)
+  - [CVE-2020-14781](https://nvd.nist.gov/vuln/detail/CVE-2020-14781)
+  - [CVE-2020-14782](https://nvd.nist.gov/vuln/detail/CVE-2020-14782)
+  - [CVE-2020-14792](https://nvd.nist.gov/vuln/detail/CVE-2020-14792)
+  - [CVE-2020-14796](https://nvd.nist.gov/vuln/detail/CVE-2020-14796)
+  - [CVE-2020-14797](https://nvd.nist.gov/vuln/detail/CVE-2020-14797)
+  - [CVE-2020-14798](https://nvd.nist.gov/vuln/detail/CVE-2020-14798)
+  - [CVE-2020-14803](https://nvd.nist.gov/vuln/detail/CVE-2020-14803)
+
+## Platform Support
+
+We will no longer be producing Chef Infra Server packages RHEL 6.x as this platform became end-of-life (EOL) Nov 2020. See the [Red Hat Linux Enterprise Lifecycle page](https://access.redhat.com/support/policy/updates/errata/) for additional information on the RHEL 6 lifecycle.
