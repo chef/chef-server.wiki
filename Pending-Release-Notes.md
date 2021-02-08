@@ -6,6 +6,7 @@ Write some things here
 
 - The server status endpoint now includes the version of the Chef Infra Server
 - The `supports` field in cookbook metadata can now include versions expressed with a major version only such as ```supports 'debian', '>= 7'```. Thanks for reporting this issue [@acondrat](https://github.com/acondrat)!
+- A new `['private_chef']['nginx']['time_format']` config allows changing the time stamp format used in the NGINX logs from `time_iso8601` to another format.
 
 ## Security
 
