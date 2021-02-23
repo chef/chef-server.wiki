@@ -1,6 +1,6 @@
 ## Bug Fixes and Improvements
 
-- The server status endpoint now includes the version of the Chef Infra Server
+- The server status endpoint can now be confused to include the version of the Chef Infra Server in status requests with a new `include_version_in_status` configuration in the `chef-server.rb` file. 
 - The `supports` field in cookbook metadata can now include versions expressed with a major version only such as ```supports 'debian', '>= 7'```. Thanks for reporting this issue [@acondrat](https://github.com/acondrat)!
 - A new `nginx['time_format']` configuration in the `chef-server.rb` file allows changing the timestamp format used in the NGINX logs from `time_iso8601` to another format.
 
