@@ -16,7 +16,7 @@ Nokogiri has been updated from 1.10.10 to 1.11.1 to resolve [CVE-2020-26247](htt
 
 ### OpenJDK
 
-The AdoptOpenJDK package has been updated from 11.0.7+10 to 11.0.9.1+1 to resolve the following CVEs:
+The AdoptOpenJDK package has been updated from 11.0.7+10 to 11.0.10+9 to resolve the following CVEs:
 
   - [CVE-2020-14779](https://nvd.nist.gov/vuln/detail/CVE-2020-14779)
   - [CVE-2020-14781](https://nvd.nist.gov/vuln/detail/CVE-2020-14781)
