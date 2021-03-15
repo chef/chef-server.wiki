@@ -1,6 +1,6 @@
 ## Support for external Elasticsearch 7 installs
 
-New installations of Chef Infra Server can now use external Elasticsearch 7 installations. We do not currently support upgrades from earlier versions of Elasticsearch to 7, but this functionality is currently in development.
+New installations of Chef Infra Server can now use external Elasticsearch 7 installations. Chef Infra Server will automatically detect the version of Elastisearch, so no additional configuration is necessary. We do not currently support upgrading the embedded Elasticsearch or existing external Elasticsearch installations to 7. This functionality is currently under development and will ship in a future release.
 
 ## Security Improvements
 
