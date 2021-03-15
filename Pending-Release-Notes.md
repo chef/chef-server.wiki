@@ -1,8 +1,7 @@
-## New Features
-- After merging this PR, Chef Infra Server can support Elasticsearch 7.
-## Improvements
--
-## Bug Fixes
--
-## Backward Incompatibilities
--
+## Support for external Elasticsearch 7 installs
+
+New installations of Chef Infra Server can now use external Elasticsearch 7 installations. We do not currently support upgrades from earlier versions of Elasticsearch to 7, but this functionality is currently in development.
+
+## Security Improvements
+
+The `opscode` user which runs Chef Infra Server is no longer configured with an interactive shell.
