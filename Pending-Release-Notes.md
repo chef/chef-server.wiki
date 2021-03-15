@@ -5,5 +5,5 @@ New installations of Chef Infra Server can now use external Elasticsearch 7 inst
 ## Security
 
 - The `opscode` user which runs Chef Infra Server is no longer configured with an interactive shell.
-- Updating a user e-mail address in `oc-id` has been disabled as e-mail verification was not being performed in this update process.
-- The embedded Elasticsearch server has been updated from 6.8.12 to 6.8.14 to resolve [CVE-2020-7021](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-7021)
+- Disabled the ability to update a user e-mail address in `oc-id` as e-mail verification was not being performed in this update process.
+- Updated the embedded Elasticsearch server from 6.8.12 to 6.8.14 to resolve [CVE-2020-7021](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-7021)
