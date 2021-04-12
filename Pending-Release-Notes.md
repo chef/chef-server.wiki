@@ -3,3 +3,4 @@
 * Remove the externally exposed Bifrost port
 * openresty to 1.19.3.1
 * Reindexing will now gracefully fail if there isn't 2.2 times the current ES data free on disk before attempting the reindex
+* Removed Ubuntu 16.04 packages
