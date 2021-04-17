@@ -8,7 +8,7 @@ Chef Infra Server now defaults to supporting TLS 1.2 for API communication. This
 
 The Bifrost service was previously exposed externally on port 9683. This service is no longer required externally and is now only exposed to the local system to improve security.
 
-#### Ruby 2.6.7
+### Ruby 2.6.7
 
 We updated Ruby from 2.6.6 to 2.6.7 to resolve a large number of bugs as well as the following CVEs:
 
