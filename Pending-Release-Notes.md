@@ -36,7 +36,7 @@ We updated Postgresql from 9.6.15 to 9.6.21 to resolve a large number of bugs as
 
 ### Improved Reindexing
 
-Reindexing will now gracefully fail if there is not 2.2 times the current ElasticSearch data available on disk before attempting the reindex. This will prevent reindexing from resulting in non-functional server installs when disk space is low.
+Reindexing will now gracefully fail if there is not 2.2x the current ElasticSearch data available on disk before attempting the reindex. This will prevent reindexing from resulting in non-functional server installs when disk space is low.
 
 ### Improved Performance
 
