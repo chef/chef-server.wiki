@@ -10,13 +10,13 @@
 
 The Rails engine used by in Chef Infra Server's oc-id component has been updated to resolve the following CVEs:
 
-- CVE-2019-5418
-- CVE-2019-5419
-- CVE-2020-8163
+- [CVE-2019-5418](https://nvd.nist.gov/vuln/detail/CVE-2019-5418)
+- [CVE-2019-5419](https://nvd.nist.gov/vuln/detail/CVE-2019-5419)
+- [CVE-2020-8163](https://nvd.nist.gov/vuln/detail/CVE-2020-8163)
 
 ### OpenResty
 
-The OpenResty engine has been updated to 1.19.3.2 to resolve CVE-2021-23017
+The OpenResty engine has been updated to 1.19.3.2 to resolve [CVE-2021-23017](https://nvd.nist.gov/vuln/detail/CVE-2021-23017)
 
 ### Adopt OpenJDK
 
@@ -24,7 +24,7 @@ The Adopt OpenJDK runtime used to run Elasticsearch has been updated to 11.0.11 
 
 - JDK-8244473: Contextualize registration for JNDI
 - JDK-8244543: Enhanced handling of abstract classes
-- JDK-8249906, CVE-2021-2163: Enhance opening JARs
-- JDK-8250568, CVE-2021-2161: Less ambiguous processing
+- JDK-8249906, [CVE-2021-2163](https://nvd.nist.gov/vuln/detail/CVE-2021-2163): Enhance opening JARs
+- JDK-8250568, [CVE-2021-2161](https://nvd.nist.gov/vuln/detail/CVE-2021-2161): Less ambiguous processing
 - JDK-8253799: Make lists of normal filenames
 - JDK-8257001: Improve Http Client Support
