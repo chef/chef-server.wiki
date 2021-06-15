@@ -16,3 +16,10 @@ The Rails engine used by in Chef Infra Server's oc-id component has been updated
 ### OpenResty
 
 The OpenResty engine has been updated to 1.19.3.2 to resolve CVE-2021-23017
+
+### Adopt OpenJDK
+
+The Adopt OpenJDK runtime used to run Elasticsearch has been updated to 11.0.11 to resolve the following CVEs:
+
+- CVE-2021-2163
+- CVE-2021-2161
