@@ -1,8 +1,17 @@
 ## Bug Fixes
 
 - Add retries to the Elasticsearch, Redis, and OpenResty service starts to resolve failures during restores.
-- The embedded Elasticsearch has been updated to 6.8.16 to resolve multiple bugs. See the [Elasticsearch 6.8.16](https://www.elastic.co/guide/en/elasticsearch/reference/6.8/release-notes-6.8.16.html).
 - Chef Infra Server now provides more helpful error messages if reindexing fails.
+
+## Updated Components
+
+### Elasticsearch
+
+The embedded Elasticsearch has been updated to 6.8.16 to resolve multiple bugs. See the [Elasticsearch 6.8.16](https://www.elastic.co/guide/en/elasticsearch/reference/6.8/release-notes-6.8.16.html).
+
+### Haproxy
+
+The Haproxy used by Chef Infra Server when running in an HA configuration with Chef Backend has been updated from 1.6 to 1.8. This updated release includes a large number of performance and bug fixes.
 
 ## Security
 
