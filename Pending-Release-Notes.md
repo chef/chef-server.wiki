@@ -1,6 +1,6 @@
 ## Bug Fixes
 
-- Add retries to the Elasticsearch, Redis, and OpenResty service starts to resolve failures during restores.
+- Add retries to the Elasticsearch, Redis, and NGINX service starts to resolve failures during restores.
 - Chef Infra Server now provides more helpful error messages if reindexing fails.
 
 ## Updated Components
