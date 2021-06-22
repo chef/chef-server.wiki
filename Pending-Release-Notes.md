@@ -1,36 +1,36 @@
 ## Bug Fixes
 
-- Add retries to the Elasticsearch, Redis, and NGINX service starts to resolve failures during restores.
-- Chef Infra Server now provides more helpful error messages if reindexing fails.
-- Failures when upgrading from Chef Infra Server 13.x to 14.x on FIPS enabled systems have been resolved.
+- Resolves restore failures by adding retries to the Elasticsearch, Redis, and NGINX service starts.
+- Improves error messages for failed Elastisearch reindexing.
+- Resolves failures on FIPS-enabled systems during upgrades from Chef Infra Server 13 to 14.
 
 ## Updated Components
 
-### Elasticsearch
+### Elasticsearch 6.8.18
 
-The embedded Elasticsearch has been updated to 6.8.16 to resolve multiple bugs. See the [Elasticsearch 6.8.16](https://www.elastic.co/guide/en/elasticsearch/reference/6.8/release-notes-6.8.16.html) release notes for a complete list.
+Updates the embedded Elasticsearch to 6.8.16 to resolve multiple bugs. See the [Elasticsearch 6.8.16](https://www.elastic.co/guide/en/elasticsearch/reference/6.8/release-notes-6.8.16.html) release notes for a complete list of changes.
 
-### HAProxy
+### HAProxy 1.8
 
-The HAProxy used by Chef Infra Server when running in an HA configuration with Chef Backend has been updated from 1.6 to 1.8. This updated release includes a large number of performance and bug fixes. For a complete list of changes check the [HAProxy 1.8 Changelog](https://www.haproxy.org/download/1.8/src/CHANGELOG).
+Updates the HAProxy used by Chef Infra Server for HA configurations with Chef Backend from 1.6 to 1.8. This update includes performance and bug fixes. See the [HAProxy 1.8 Changelog](https://www.haproxy.org/download/1.8/src/CHANGELOG) for a complete list of changes.
 
 ## Security
 
 ### Rails
 
-The Rails engine used by in Chef Infra Server's oc-id component has been updated to resolve the following CVEs:
+Updates the Rails engine used by the `oc-id` component to resolve the following CVEs:
 
 - [CVE-2019-5418](https://nvd.nist.gov/vuln/detail/CVE-2019-5418)
 - [CVE-2019-5419](https://nvd.nist.gov/vuln/detail/CVE-2019-5419)
 - [CVE-2020-8163](https://nvd.nist.gov/vuln/detail/CVE-2020-8163)
 
-### OpenResty
+### OpenResty 1.19.3.2
 
 The OpenResty engine has been updated to 1.19.3.2 to resolve [CVE-2021-23017](https://nvd.nist.gov/vuln/detail/CVE-2021-23017)
 
-### Adopt OpenJDK
+### Adopt OpenJDK 11.0.11
 
-The Adopt OpenJDK runtime used to run Elasticsearch has been updated to 11.0.11 with the following security enhancements:
+Updates the Adopt OpenJDK runtime used by Elasticsearch to 11.0.11. This update includes the following security enhancements:
 
 - JDK-8244473: Contextualize registration for JNDI
 - JDK-8244543: Enhanced handling of abstract classes
@@ -41,8 +41,8 @@ The Adopt OpenJDK runtime used to run Elasticsearch has been updated to 11.0.11 
 
 ### Locking E-mail Updates
 
-A new Chef Infra Server config option `allow_email_update_only_from_manage` allows you to force user e-mail updates to be routed through the Chef Manage UI instead of allowing users to update these e-mails in knife. This route provides additional validation on the updates.
+The new Chef Infra Server configuration option `allow_email_update_only_from_manage` allows you to restrict users to updating email addresses to Chef Manage instead of allowing email address updates with knife. Chef Manage provides additional validation for email addresses.
 
 ### Updated Error Messages
 
-Chef Infra Server API HTTP error messages no longer disclose OpenResty as the underlying server. This makes it harder to fingerprint an unknown server as being Chef Infra Server.
+Removes the disclosure of OpenResty as the underlying server in Chef Infra Server API HTTP error messages. This change improves security by it more difficult to fingerprint an unknown server as a Chef Infra Server.
