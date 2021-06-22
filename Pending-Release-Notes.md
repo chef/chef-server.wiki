@@ -45,4 +45,4 @@ A new Chef Infra Server config option `allow_email_update_only_from_manage` allo
 
 ### Updated Error Messages
 
-Chef Infra Server API HTTP error messages no longer disclose Openresty as the underlying server. This makes it harder to fingerprint an unknown server as being Chef Infra Server.
+Chef Infra Server API HTTP error messages no longer disclose OpenResty as the underlying server. This makes it harder to fingerprint an unknown server as being Chef Infra Server.
