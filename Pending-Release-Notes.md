@@ -41,4 +41,4 @@ The Adopt OpenJDK runtime used to run Elasticsearch has been updated to 11.0.11 
 
 ### Locking E-mail Updates
 
-A new Chef Infra Server config option `allow_email_update_only_from_manage` allows you to force user e-mail updates to be routed through the Chef Manager UI instead of allowing users to update these e-mails in knife. This route provides additional validation on the updates.
+A new Chef Infra Server config option `allow_email_update_only_from_manage` allows you to force user e-mail updates to be routed through the Chef Manage UI instead of allowing users to update these e-mails in knife. This route provides additional validation on the updates.
