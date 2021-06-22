@@ -2,6 +2,7 @@
 
 - Add retries to the Elasticsearch, Redis, and NGINX service starts to resolve failures during restores.
 - Chef Infra Server now provides more helpful error messages if reindexing fails.
+- Failures when upgrading from Chef Infra Server 13.x to 14.x on FIPS enabled systems have been resolved.
 
 ## Updated Components
 
