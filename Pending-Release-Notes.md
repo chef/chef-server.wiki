@@ -6,7 +6,7 @@ The new Chef Infra Server configuration option `allow_email_update_only_from_man
 
 ### Updated Error Messages
 
-Removed the disclosure of OpenResty as the underlying server in Chef Infra Server API HTTP error messages. This change improves security by it more difficult to fingerprint an unknown server as a Chef Infra Server.
+We removed the disclosure of OpenResty as the underlying server in Chef Infra Server API HTTP error messages. This change improves security by making it more difficult to fingerprint an unknown server as a Chef Infra Server.
 
 ## Bug Fixes
 
