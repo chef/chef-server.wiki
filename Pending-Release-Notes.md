@@ -36,7 +36,7 @@ Updated the Rails engine used by the Chef Infra Server `oc-id` component to reso
 
 ### OpenResty 1.19.3.2
 
-Updated the OpenResty engine to 1.19.3.2 to resolve [CVE-2021-23017](https://nvd.nist.gov/vuln/detail/CVE-2021-23017)
+Updated the OpenResty engine to 1.19.3.2 to resolve [CVE-2021-23017](https://nvd.nist.gov/vuln/detail/CVE-2021-23017).
 
 ### Adopt OpenJDK 11.0.11
 
