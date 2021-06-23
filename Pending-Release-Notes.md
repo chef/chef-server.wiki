@@ -1,13 +1,3 @@
-## Enhancements
-
-### Locking E-mail Updates
-
-The new Chef Infra Server configuration option `allow_email_update_only_from_manage` lets you define that users can update their email addresses through Chef Manage and not with the knife command. Chef Manage provides validation for email addresses that is not available through knife.
-
-### Updated Error Messages
-
-We removed the disclosure of OpenResty as the underlying server in Chef Infra Server API HTTP error messages. This change improves your system security by making it more difficult to fingerprint an unknown server as a Chef Infra Server.
-
 ## Bug Fixes
 
 - Resolved restore failures by adding retries to the Elasticsearch, Redis, and NGINX service starts.
@@ -26,7 +16,19 @@ Updated the HAProxy used by Chef Infra Server for HA configurations with Chef Ba
 
 ## Security
 
-### Rails
+### Security Improvements
+
+#### Locking E-mail Updates
+
+The new Chef Infra Server configuration option `allow_email_update_only_from_manage` lets you define that users can update their email addresses through Chef Manage and not with the knife command. Chef Manage provides validation for email addresses that is not available through knife.
+
+#### Updated Error Messages
+
+We removed the disclosure of OpenResty as the underlying server in Chef Infra Server API HTTP error messages. This change improves your system security by making it more difficult to fingerprint an unknown server as a Chef Infra Server.
+
+### Security Updates
+
+#### Rails
 
 Updated the Rails engine used by the Chef Infra Server `oc-id` component to resolve the following CVEs:
 
@@ -34,11 +36,11 @@ Updated the Rails engine used by the Chef Infra Server `oc-id` component to reso
 - [CVE-2019-5419](https://nvd.nist.gov/vuln/detail/CVE-2019-5419)
 - [CVE-2020-8163](https://nvd.nist.gov/vuln/detail/CVE-2020-8163)
 
-### OpenResty 1.19.3.2
+#### OpenResty 1.19.3.2
 
 Updated the OpenResty engine to 1.19.3.2 to resolve [CVE-2021-23017](https://nvd.nist.gov/vuln/detail/CVE-2021-23017).
 
-### Adopt OpenJDK 11.0.11
+#### Adopt OpenJDK 11.0.11
 
 Updated the Adopt OpenJDK runtime used by Elasticsearch to 11.0.11. This update includes the following security enhancements:
 
