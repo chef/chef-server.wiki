@@ -4,7 +4,7 @@
 - Improved error messages for failed Elastisearch reindexing.
 - Resolved failures on FIPS-enabled systems during upgrades from Chef Infra Server 13 to 14.
 
-## Updated Components
+## Maintenance
 
 ### Elasticsearch 6.8.18
 
