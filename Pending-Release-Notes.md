@@ -1,6 +1,6 @@
 ## Security Improvements
 
-### Rails 6.0
+### Rails
 
 We've upgraded the Rails engine used in oc-id from 4.2 to 6.0.3.2. This upgrade improves performance, adds new capabilities, and also resolves the following CVEs:
 
