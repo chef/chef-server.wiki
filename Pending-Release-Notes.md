@@ -24,7 +24,11 @@ We've upgraded the Rails engine used in oc-id from 4.2 to 6.0.3.2. This upgrade 
 
 ### Omniauth
 
-We've updated the Omniauth gem used in the `oc-id` engine from 1.3.2 to 2.0.4 to resolve CVE-2015-9284
+We've updated the Omniauth gem used in the `oc-id` engine from 1.3.2 to 2.0.4 to resolve CVE-2015-9284.
+
+### Addressable
+
+We've updated the addressable gem used in the `oc-id` engine from 2.7 to 2.8 to resolve CVE-2021-32740.
 
 ### Ruby
 
