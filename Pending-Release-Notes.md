@@ -8,6 +8,7 @@ You can now place your Chef Infra Server into maintenance mode to block requests
 * Turn off maintenance mode: `chef-server-ctl maintenance off`
 * Add an allowed IP address: `chef-server-ctl maintenance -a IP_ADDRESS`
 * Remove an allowed IP address: `chef-server-ctl maintenance -r IP_ADDRESS`
+* List all allowed IP address: `chef-server-ctl maintenance -l`
 
 ## Security Improvements
 
