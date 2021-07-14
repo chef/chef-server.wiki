@@ -2,7 +2,7 @@
 
 ### Maintenance Mode
 
-You can now place your Chef Infra Server into maintenance mode to block requests from Chef Infra Clients or tools like `knife`. Maintenance mode also allows you to specify allowed IP addresses for testing your Infra Server without allowing all clients access.
+You can now place your Chef Infra Server into maintenance mode to block requests from Chef Infra Clients or tools like `knife`. Maintenance mode also allows you to specify allowed IP addresses for testing your Infra Server without allowing access to all clients.
 
 * Turn on maintenance mode: `chef-server-ctl maintenance on`
 * Turn off maintenance mode: `chef-server-ctl maintenance off`
