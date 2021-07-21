@@ -10,7 +10,8 @@
 
 -
 
-## Backward Incompatibilities
+## Security Updates
 
--
+### omniauth
 
+The `omniauth` gem used in `oc-id` has been updated to 2.0.4 to resolve CVE-2015-9284
