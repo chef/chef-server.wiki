@@ -2,26 +2,35 @@
 ## get a system with chef-server with 14.5.29 version
    `chef-server-ctl version`
       14.5.29
-### check the data
+
+#### check the data
    `du -hs /var/opt/opscode/postgresql/9.6/data`
       158G    /var/opt/opscode/postgresql/9.6/data
+
    `chef-server-ctl psql oc_erchef <<<"select count(*) from nodes; \q"`
       565596
+
    `chef-server-ctl psql oc_erchef <<<"SELECT pg_size_pretty( pg_database_size('opscode_chef') ); \q"`
       49 GB
+
    `chef-server-ctl psql bifrost <<<"SELECT pg_size_pretty( pg_database_size('bifrost') ); \q"`
       68 GB
+
    `chef-server-ctl psql oc_id <<<"SELECT pg_size_pretty( pg_database_size('oc_id') ); \q"`
       27 GB
+
 ## Vacumme
    `su opscode-pgsql`
+
    `bash`
+
    `cd /opt/opscode/embedded/postgresql/13.3/bin`
+
    `time ./vacuumdb --all --full`
       real    183m49.091s
       user    0m0.006s
       sys     0m0.000s
-### check the data
+#### check the data
    `du -hs /var/opt/opscode/postgresql/9.6/data`
       21G     /var/opt/opscode/postgresql/9.6/data/
    `chef-server-ctl psql oc_erchef <<<"select count(*) from nodes; \q"`
@@ -100,7 +109,7 @@
       real    0m1.147s
       user    0m0.003s
       sys     0m0.000s
-### check the data
+#### check the data
    `du -hs /var/opt/opscode/postgresql/13.3/data`
       21G     /var/opt/opscode/postgresql/13.3/data/
    `chef-server-ctl psql oc_erchef <<<"select count(*) from nodes; \q"`
