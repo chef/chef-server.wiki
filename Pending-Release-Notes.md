@@ -1,16 +1,18 @@
-## New Features
-
--
-
-## Improvements
-
-- Improved `chef-server-ctl gather-logs` functionality to provide better troubleshooting information
-
 ## Bug Fixes
 
--
+- This release resolves a regression introduced in Chef Infra Server 14.6. This regression in the Chef Identify (oc-id) component prevented private Supermarket installations from authenticating with Chef Infra Server.
 
-## Security Updates
+## Enhancements
+
+### chef-server-ctl gather-logs
+
+`chef-server-ctl gather-logs` now provides additional information to the Chef support team for troubleshooting issues.
+
+### Rails 6.1
+
+The Rails engine used in Chef Identify (oc-id) has been updated from 6.0 to 6.1.
+
+## Security Improvements
 
 ### omniauth
 
