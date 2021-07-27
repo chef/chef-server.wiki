@@ -36,45 +36,14 @@
 5. bifrost ->  8949 kB (increased from 7127 kB)
 6. oc_id -> 32 MB (increased from 30 MB)
 
-##
+## Reindex testing data
+1. Total time take for reindex process -> approx 5 min
+2. PG data -> 21G    /var/opt/opscode/postgresql/13.3/data (same as before)
+3. Number of nodes -> 565596
+4. opscode_chef size -> 20 GB (reduced from 21 GB)
+5. bifrost ->  8773 kB (reduced from 8949 kB)
+6. oc_id -> 32 MB (same as before)
 
-## Reindex
-   `su opscode-pgsql`
-
-   `bash`
-
-   `cd /opt/opscode/embedded/postgresql/13.3/bin`
-
-   `time ./psql -U opscode-pgsql -d opscode_chef -c 'REINDEX DATABASE opscode_chef'`
-      real    3m11.138s
-      user    0m0.003s
-      sys     0m0.000s
-
-   `time ./psql -U opscode-pgsql -d bifrost -c 'REINDEX DATABASE bifrost'`
-      real    0m1.138s
-      user    0m0.003s
-      sys     0m0.000s
-
-   `time ./psql -U opscode-pgsql -d oc_id -c 'REINDEX DATABASE oc_id'`
-      real    0m1.147s
-      user    0m0.003s
-      sys     0m0.000s
-
-#### check the data
-   `du -hs /var/opt/opscode/postgresql/13.3/data`
-      21G     /var/opt/opscode/postgresql/13.3/data/
-
-   `chef-server-ctl psql oc_erchef <<<"select count(*) from nodes; \q"`
-      565596
-
-   `chef-server-ctl psql oc_erchef <<<"SELECT pg_size_pretty( pg_database_size('opscode_chef') ); \q"`
-      20 GB
-
-   `chef-server-ctl psql bifrost <<<"SELECT pg_size_pretty( pg_database_size('bifrost') ); \q"`
-      8773 kB
-
-   `chef-server-ctl psql oc_id <<<"SELECT pg_size_pretty( pg_database_size('oc_id') ); \q"`
-      32 MB
 
 # Tiered Internal Postgres
 
