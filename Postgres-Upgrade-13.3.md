@@ -46,7 +46,7 @@
 6. oc_id -> 32 MB (same as before)
 
 ### Recommendation and Results
-1. Include vacuum full process
+1. Running vacuum full before the upgrade is recommended as it will reduce the data size to optimal and all the further steps will take less time
 2. Need same amount of free space as the pg data consumes
 3. Total time take for vacuuming, upgrading and reindexing 158G data is approximately 3.5 hr
 
