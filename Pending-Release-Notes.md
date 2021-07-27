@@ -10,7 +10,7 @@
 
 ### Rails 6.1
 
-The Rails engine used in Chef Identify (oc-id) has been updated from 6.0 to 6.1.
+The Rails engine used in Chef Identify (oc-id) has been updated from 6.0 to 6.1 to enable new capabilities.
 
 ## Security Improvements
 
