@@ -48,8 +48,46 @@
 ### Recommendation and Results
 1. Include vacuum full process
 2. Need same amount of free space as the pg data consumes
-3. Total time take for 158G data is approximately 3.5 hr
+3. Total time take for vacuuming, upgrading and reindexing 158G data is approximately 3.5 hr
 
 # Tiered Internal Postgres
+
+### Upgrade steps
+1. Vacuum full (recommendation)
+2. Stop the front end chef server only
+3. Take a copy of the `/opt/opscode/embedded/postgresql/*` (need to remove this step)
+4. Download and dpkg install the upgrade build on front end(14.7.11+20210727061052 used for testing)
+5. Restore `/opt/opscode/embedded/postgresql/*`  (need to remove this step)
+6. Stop the back end chef server
+7. Take a copy of the `/opt/opscode/embedded/postgresql/*` (need to remove this step)
+8. Download and dpkg install the upgrade build on back end(14.7.11+20210727061052 used for testing)
+9. Restore `/opt/opscode/embedded/postgresql/*`  (need to remove this step)
+10. Upgrade the chef-server on the back end
+11. Zip and copy the `/etc` from back end to front end and unzip `/etc` on front end
+12. Reconfigure and start the chef-server on front end
+
+### Testing data (alredy vacuumed data)
+1. Install verison -> 14.5.29
+2. Upgrade version -> 14.7.11+20210727061052
+3. PG data -> 23G     /var/opt/opscode/postgresql/9.6/data/
+4. Number of nodes -> 565596
+5. opscode_chef size -> 22 GB
+6. bifrost ->  8311 kB
+7. oc_id -> 7327 kB
+8. machine type -> t3.medium (extended the storage to 150 GB)
+
+### Upgrade testing data
+1. Total time take for upgrade process -> approx 20 min
+2. PG data -> 22G     /var/opt/opscode/postgresql/13.3/ (reduced from 23 GB)
+3. Number of nodes -> 565596
+4. opscode_chef size -> 22 GB (same as before)
+5. bifrost ->  8885 kB (increased from 8311 kB)
+6. oc_id -> 7909 kB (increased from 7327 kB)
+
+
+### Recommendation and Results
+1. Include vacuum full process
+2. Need same amount of free space as the pg data consumes
+3. Total time take for upgrading 23GB vacuumed data is approximately 20 min
 
 # External Postgres
