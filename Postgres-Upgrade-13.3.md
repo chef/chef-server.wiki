@@ -12,7 +12,7 @@
 9. Reindex the database
 
 ### Testing data
-1. Install verison -> 14.5.29
+1. Install version -> 14.5.29
 2. Upgrade version -> 14.6.33+20210719175317
 3. PG data -> 158G    /var/opt/opscode/postgresql/9.6/data
 4. Number of nodes -> 565596
@@ -66,8 +66,8 @@
 11. Zip and copy the `/etc` from back end to front end and unzip `/etc` on front end
 12. Reconfigure and start the chef-server on front end
 
-### Testing data (alredy vacuumed data)
-1. Install verison -> 14.5.29
+### Testing data (already vacuumed data)
+1. Install version -> 14.5.29
 2. Upgrade version -> 14.7.11+20210727061052
 3. PG data -> 23G     /var/opt/opscode/postgresql/9.6/data/
 4. Number of nodes -> 565596
