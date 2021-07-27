@@ -19,6 +19,7 @@
 5. opscode_chef size -> 49 GB
 6. bifrost ->  68 GB
 7. oc_id -> 27 GB
+8. machine type -> t3.2xlarge
 
 ## Vacuum testing data
 1. Total time take for vacuum full -> 183m49.091s
@@ -44,6 +45,10 @@
 5. bifrost ->  8773 kB (reduced from 8949 kB)
 6. oc_id -> 32 MB (same as before)
 
+## Recommendation and Results
+1. Include vacuum full process
+2. Need same amount of free space as the pg data consumes
+3. Total time take for 158G data is approximately 3.5 hr
 
 # Tiered Internal Postgres
 
