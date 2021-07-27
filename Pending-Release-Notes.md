@@ -16,4 +16,4 @@ The Rails engine used in Chef Identify (oc-id) has been updated from 6.0 to 6.1.
 
 ### omniauth
 
-The `omniauth` gem used in `oc-id` has been updated to 2.0.4 to resolve CVE-2015-9284
+The `omniauth` gem used in Chef Identify (oc-id) has been updated to 2.0.4 to resolve [CVE-2015-9284](https://nvd.nist.gov/vuln/detail/CVE-2015-9284)
