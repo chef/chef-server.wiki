@@ -1,3 +1,5 @@
+Upgrades page: https://docs.chef.io/server/upgrades/
+
 # Standalone Internal Postgres
 
 ### Upgrade steps
