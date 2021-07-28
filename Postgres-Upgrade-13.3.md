@@ -91,3 +91,19 @@
 3. Total time take for upgrading 23GB vacuumed data is approximately 20 min
 
 # External Postgres
+
+### Upgrade steps
+
+chef-server box
+
+1. Download the upgrade build (typically using curl or mixlib).
+2. Install the package.  
+`sudo rpm -U -v --force <path-to-package>`  
+or  
+`sudo dpkg -iEG <path-to-package>`
+3. Upgrade chef-server.
+```
+sudo CHEF_LICENSE='accept' chef-server-ctl upgrade
+sudo chef-server-ctl start
+sudo chef-server-ctl cleanup
+```
