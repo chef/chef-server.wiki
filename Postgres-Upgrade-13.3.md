@@ -284,7 +284,7 @@ B. Consult the documentation on restore, and restore the database from where it 
 `sudo chef-server-ctl stop || sudo chef-server-ctl kill rabbitmq
 ```
 
-5. *** WE MAY NOT USE THIS - THIS STEP MAY BE DELETED ***  
+5. WE MAY NOT USE THIS - THIS STEP MAY BE DELETED
 
 Move the postgresql directory to a safe location or it could be deleted and cause errors.  
 Example:
