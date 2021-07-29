@@ -175,7 +175,7 @@ psql -c "SELECT version();"
 
 # Draft Customer Instructions, Standalone Scenario
 
-1. INSERT VACUUM FULL STEPS HERE
+1. INSERT VACUUM FULL STEPS HERE  
    need more specific instructions here, eg `cd <to where>` (if applicable), the exact command to run, etc.
 
 `[insert instructions from Shahid HERE]`
