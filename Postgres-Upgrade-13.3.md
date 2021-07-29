@@ -112,4 +112,53 @@ sudo chef-server-ctl cleanup
 
 postgresql box
 
-1. TODO
+1. Update packages and install the new PostgreSQL 13.3.
+2. Check if there are any differences in the config files.Make sure to update them if required
+```
+diff /etc/postgresql/12/main/postgresql.conf /etc/postgresql/13/main/postgresql.conf
+diff /etc/postgresql/12/main/pg_hba.conf /etc/postgresql/13/main/pg_hba.conf
+```
+3. Stop the PostgreSQL service.
+`sudo systemctl stop postgresql.service`
+4. Log in as the postgres user.
+`su postgres`
+5. Check clusters (notice the --check argument, this will not change any data).
+```
+/usr/lib/postgresql/13/bin/pg_upgrade \
+  --old-datadir=/var/lib/postgresql/9.6/main \
+  --new-datadir=/var/lib/postgresql/13/main \
+  --old-bindir=/usr/lib/postgresql/9.6/bin \
+  --new-bindir=/usr/lib/postgresql/13/bin \
+  --old-options '-c config_file=/etc/postgresql/9.6/main/postgresql.conf' \
+  --new-options '-c config_file=/etc/postgresql/13/main/postgresql.conf' \
+  --check
+```
+6. Migrate the data (without the --check argument).
+```
+/usr/lib/postgresql/13/bin/pg_upgrade \
+  --old-datadir=/var/lib/postgresql/9.6/main \
+  --new-datadir=/var/lib/postgresql/13/main \
+  --old-bindir=/usr/lib/postgresql/9.6/bin \
+  --new-bindir=/usr/lib/postgresql/13/bin \
+  --old-options '-c config_file=/etc/postgresql/9.6/main/postgresql.conf' \
+  --new-options '-c config_file=/etc/postgresql/13/main/postgresql.conf'
+```
+7. Go back to the regular user.
+`exit`
+8. Swap the ports for the old and new PostgreSQL versions.
+```
+sudo vim /etc/postgresql/13/main/postgresql.conf
+# ...and change "port = 5433" to "port = 5432"
+
+sudo vim /etc/postgresql/9.6/main/postgresql.conf
+# ...and change "port = 5432" to "port = 5433"
+```
+9. Start the PostgreSQL service.
+`sudo systemctl start postgresql.service`
+10. Log in as the postgres user again and Check the new PostgreSQL version.
+```
+sudo su postgres
+psql -c "SELECT version();"
+```
+11. log in to the chef-server box and see the status
+`chef-server-ctl status`
