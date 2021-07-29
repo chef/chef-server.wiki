@@ -172,3 +172,176 @@ psql -c "SELECT version();"
 ```
 11. log in to the chef-server box and see the status
 `chef-server-ctl status`
+
+# Draft Customer Instructions, Standalone Scenario
+
+1. INSERT VACUUM FULL STEPS HERE  
+   need more specific instructions here, eg `cd <to where>` (if applicable), the exact command to run, etc.
+
+`[insert instructions from Shahid HERE]`
+
+2. If you are running a chef-server release prior to 12.17.15, you cannot upgrade directly to 14.8.X.  You must perform a stepped upgrade first.
+
+   If you are running chef-server 12.3.0, you must first upgrade 12.17.15.  
+   If you are running chef-server 11, you must first upgrade to 12.3.0, and then to 12.17.15.
+
+   After performing the stepped upgrade, return here and continue these instructions at step 3.
+   Please consult the docs linked below for additional information on these upgrades.
+
+   https://docs.chef.io/server/upgrades/
+
+3. Consult the documentation on backup, and backup the database.
+   MAKE A NOTE OF WHERE THE BACKUP WAS PLACED (normally under /var/opt/chef-backup).
+   https://docs.chef.io/server/server_backup_restore/
+   Please note that chef-server will go offline to perform the backup.
+   Example:
+
+`sudo chef-server-ctl backup`
+
+4. Stop services.
+
+```
+# NOTE: umbrella scenarios stop rabbitmq, so I'm including that below.  Correct?  Incorrect?
+`sudo chef-server-ctl stop || sudo chef-server-ctl kill rabbitmq
+```
+
+5. *** WE MAY NOT USE THIS - THIS STEP MAY BE DELETED ***
+   Move the postgresql directory to a safe location or it could be deleted and cause errors.
+   Example:
+
+```
+sudo mkdir /my-postgresql-dir/opt-opscode-embedded-postgresql
+sudo mv --verbose /opt/opscode/embedded/postgresql/* /my-postgresql-dir/opt-opscode-embedded-postgresql
+```
+
+6. Download the chef-server version 14.8.X upgrade package.
+
+https://downloads.chef.io/tools/infra-server
+
+7. Install the chef-server 14.8.X package.
+
+dpkg:
+`sudo dpkg -iEG /path/to/chef-server-core-<version>.deb`
+
+rpm:
+`sudo rpm -U /path/to/chef-server-core-<version>.rpm`
+
+8. *** WE MAY NOT USE THIS - THIS STEP MAY BE DELETED ***
+   Restore the previously-moved postgresql directory.
+   Example:
+
+`sudo cp --force --recursive --verbose /my-postgresql-dir/opt-opscode-embedded-postgresql/* /opt/opscode/embedded/postgresql`
+
+9. Upgrade chef-server.
+
+`sudo CHEF_LICENSE='accept' chef-server-ctl upgrade`
+
+10. If the upgrade was successful, start services and cleanup.
+    If the upgrade failed, skip this step and continue at step 11 below.
+```
+sudo chef-server-ctl start
+sudo chef-server-ctl cleanup
+[Insert reindex database instructions HERE. Shahid? Vinay? Prajakta?]
+```
+    You are now finished with the chef-server upgrade.
+
+11. If the upgrade failed, and you are left with a corrupted chef-server and/or corrupted database,
+
+A. DO NOT UNDER ANY CIRCUMSTANCES RISK YOUR BACKUP OF THE DATABASE.  It is recommended that you
+   take any and all steps in order to preserve the backup, including copying it to another disk.
+
+B. Reinstall the version of chef-server you were using before attempting the upgrade.  Again,
+   DO NOT RISK YOUR BACKUP OF THE DATABASE.  Use a separate disk from your backup for the
+   chef-server installation.
+
+   Download chef-server here:
+   https://docs.chef.io/server/install_server/
+
+   Install instructions for chef-server:
+   https://docs.chef.io/server/install_server/
+
+B. Consult the documentation on restore, and restore the database from where it was saved previously.
+   https://docs.chef.io/server/server_backup_restore/
+
+   Example:
+`chef-server-ctl restore /var/opt/chef-backup/chef-backup-2021-06-11-18-59-19.tgz`
+
+
+3. Consult the documentation on backup, and backup the database.  
+   MAKE A NOTE OF WHERE THE BACKUP WAS PLACED (normally under /var/opt/chef-backup).
+
+   https://docs.chef.io/server/server_backup_restore/
+
+   Please note that chef-server will go offline to perform the backup.  
+   Example:
+
+`sudo chef-server-ctl backup`
+
+4. Stop services.
+
+```
+# NOTE: umbrella scenarios stop rabbitmq, so I'm including that below.  Correct?  Incorrect?
+`sudo chef-server-ctl stop || sudo chef-server-ctl kill rabbitmq
+```
+
+5. *** WE MAY NOT USE THIS - THIS STEP MAY BE DELETED ***  
+
+Move the postgresql directory to a safe location or it could be deleted and cause errors.  
+Example:
+```
+sudo mkdir /my-postgresql-dir/opt-opscode-embedded-postgresql
+sudo mv --verbose /opt/opscode/embedded/postgresql/* /my-postgresql-dir/opt-opscode-embedded-postgresql
+```
+
+6. Download the chef-server version 14.8.X upgrade package.
+
+https://downloads.chef.io/tools/infra-server
+
+7. Install the chef-server 14.8.X package.
+
+dpkg:  
+`sudo dpkg -iEG /path/to/chef-server-core-<version>.deb`
+
+rpm:  
+`sudo rpm -U /path/to/chef-server-core-<version>.rpm`
+
+8. WE MAY NOT USE THIS - THIS STEP MAY BE DELETED  
+
+Restore the previously-moved postgresql directory.  
+Example:
+
+`sudo cp --force --recursive --verbose /my-postgresql-dir/opt-opscode-embedded-postgresql/* /opt/opscode/embedded/postgresql`
+
+9. Upgrade chef-server.
+
+`sudo CHEF_LICENSE='accept' chef-server-ctl upgrade`
+
+10. If the upgrade was successful, start services and cleanup.  
+    If the upgrade failed, skip this step and continue at step 11 below.  
+```
+sudo chef-server-ctl start
+sudo chef-server-ctl cleanup
+[Insert reindex database instructions HERE. Shahid? Vinay? Prajakta?]
+```
+    You are now finished with the chef-server upgrade.
+
+11. If the upgrade failed, and you are left with a corrupted chef-server and/or corrupted database,
+
+A. DO NOT UNDER ANY CIRCUMSTANCES RISK YOUR BACKUP OF THE DATABASE.  It is recommended that you
+   take any and all steps in order to preserve the backup, including copying it to another disk.
+
+B. Reinstall the version of chef-server you were using before attempting the upgrade.  Again,
+   DO NOT RISK YOUR BACKUP OF THE DATABASE.  Use a separate disk from your backup for the
+   chef-server installation.
+
+   Download chef-server here:
+   https://docs.chef.io/server/install_server/
+
+   Install instructions for chef-server:
+   https://docs.chef.io/server/install_server/
+
+B. Consult the documentation on restore, and restore the database from where it was saved previously.
+   https://docs.chef.io/server/server_backup_restore/
+
+   Example:
+`chef-server-ctl restore /var/opt/chef-backup/chef-backup-2021-06-11-18-59-19.tgz`
