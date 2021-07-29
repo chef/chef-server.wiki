@@ -3,15 +3,25 @@ Upgrades page: https://docs.chef.io/server/upgrades/
 # Standalone Internal Postgres
 
 ### Upgrade steps
-1. Vacuum full (recommendation)
+1. It is strongly recommended to run Vacuum full for smooth upgrade
+   `$BINDIR/vacuumdb --all –full`
 2. Stop the chef-server
-3. Take a copy of the `/opt/opscode/embedded/postgresql/*` (need to remove this step)
-4. Download the upgrade build (14.6.33+20210719175317 used for testing)
-5. Install the package
-6. Restore `/opt/opscode/embedded/postgresql/*`  (need to remove this step)
-7. Upgrade the chef-server
-8. Start and cleanse the chef-server
-9. Reindex the database
+   `chef-server-ctl stop`
+3. Download the upgrade build (14.6.33+20210719175317 used for testing)
+4. Install the package
+   `dpkg -i /path/to/chef-server-core-<version>.deb`
+   or
+   `rpm -Uvh --nopostun /path/to/chef-server-core-<version>.rpm`
+5. Upgrade the chef-server
+  `CHEF_LICENSE='accept' chef-server-ctl upgrade`
+6. Start and cleanse the chef-server
+   ```
+   CHEF_LICENSE='accept' chef-server-ctl upgrade
+   chef-server-ctl start
+   chef-server-ctl cleanup
+   ```
+7. Reindex the database
+   `$BINDIR/reindexdb --all`
 
 ### Testing data
 1. Install version -> 14.5.29
