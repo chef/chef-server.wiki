@@ -175,10 +175,14 @@ psql -c "SELECT version();"
 
 # Draft Customer Instructions, Standalone Scenario
 
-1. INSERT VACUUM FULL STEPS HERE  
-   need more specific instructions here, eg `cd <to where>` (if applicable), the exact command to run, etc.
+1. It is strongly recommended to run Vacuum full for smooth upgrade
 
-`[insert instructions from Shahid HERE]`
+   ```
+   sudo su postgres
+   cd /opt/opscode/embedded/postgres/<version>/bin/
+   $BINDIR/vacuumdb --all –full
+   exit
+   ```
 
 2. If you are running a chef-server release prior to 12.17.15, you cannot upgrade directly to 14.8.X.  You must perform a stepped upgrade first.
 
