@@ -258,10 +258,10 @@ B. Reinstall the version of chef-server you were using before attempting the upg
    DO NOT RISK YOUR BACKUP OF THE DATABASE.  Use a separate disk from your backup for the
    chef-server installation.
 
-   Download chef-server here:
+   Download chef-server here:  
    https://docs.chef.io/server/install_server/
 
-   Install instructions for chef-server:
+   Install instructions for chef-server:  
    https://docs.chef.io/server/install_server/
 
 B. Consult the documentation on restore, and restore the database from where it was saved previously.  
