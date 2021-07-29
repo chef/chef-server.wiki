@@ -251,7 +251,7 @@ sudo chef-server-ctl start
 sudo chef-server-ctl cleanup
 [Insert reindex database instructions HERE. Shahid? Vinay? Prajakta?]
 ```
-    You are now finished with the chef-server upgrade.
+You are now finished with the chef-server upgrade.
 
 11. If the upgrade failed, and you are left with a corrupted chef-server and/or corrupted database,
 
