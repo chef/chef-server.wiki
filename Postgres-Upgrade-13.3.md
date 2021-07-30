@@ -9,14 +9,13 @@ Upgrades page: https://docs.chef.io/server/upgrades/
    `chef-server-ctl stop`
 3. Download the upgrade build (14.6.33+20210719175317 used for testing)
 4. Install the package
-   `dpkg -i /path/to/chef-server-core-<version>.deb`
+   `dpkg -iEG /path/to/chef-server-core-<version>.deb`
    or
    `rpm -Uvh --nopostun /path/to/chef-server-core-<version>.rpm`
 5. Upgrade the chef-server
   `CHEF_LICENSE='accept' chef-server-ctl upgrade`
 6. Start and cleanse the chef-server
    ```
-   CHEF_LICENSE='accept' chef-server-ctl upgrade
    chef-server-ctl start
    chef-server-ctl cleanup
    ```
