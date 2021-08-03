@@ -1,4 +1,5 @@
 Upgrades page: https://docs.chef.io/server/upgrades/
+Code for upgrades: https://github.com/chef/chef-server/blob/master/docs-chef-io/content/server/upgrades.md
 
 # Standalone Internal Postgres
 
