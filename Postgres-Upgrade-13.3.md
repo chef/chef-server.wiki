@@ -153,7 +153,7 @@ diff /etc/postgresql/12/main/pg_hba.conf /etc/postgresql/13/main/pg_hba.conf
   --old-options '-c config_file=/etc/postgresql/9.6/main/postgresql.conf' \
   --new-options '-c config_file=/etc/postgresql/13/main/postgresql.conf'
 ```
-7. Go back to the regular user.
+7. Go back to the postgres user.
 `exit`
 8. Swap the ports for the old and new PostgreSQL versions.
 ```
@@ -177,24 +177,24 @@ psql -c "SELECT version();"
 
 1. It is strongly recommended to run vacuum full before starting the upgrade.
 ```
-sudo su postgres
-cd /opt/opscode/embedded/postgres/<version>/bin/
-$BINDIR/vacuumdb --all --full
-exit
+$ sudo su postgres
+$ cd /opt/opscode/embedded/postgres/<version>/bin/
+$ /usr/bin/vacuumdb --all --full
+$ exit
 ```
 
-1. A. Consult the documentation on `chef-server-ctl backup`.
-      https://docs.chef.io/server/server_backup_restore/
+1. Consult the documentation on `chef-server-ctl backup`.
+   https://docs.chef.io/server/server_backup_restore/
 
-   B. Backup the database.
-      MAKE A NOTE OF WHERE THE BACKUP WAS PLACED (normally under /var/opt/chef-backup).
-      Please note that chef-server will go offline to perform the backup.
-      Example:
+   Backup the database.
+   MAKE A NOTE OF WHERE THE BACKUP WAS PLACED (normally under /var/opt/chef-backup).
+   Please note that chef-server will go offline to perform the backup.
+   Example:
 
-`sudo chef-server-ctl backup`
+`$ sudo chef-server-ctl backup`
 
 
-1. If you are running chef-server version 12.17.15 or greater, skip this step and proceed with step 3 below.
+1. If you are running chef-server version 12.17.15 or greater, skip this step and proceed with step 4 below.
    If you are running a chef-server release prior to 12.17.15, you cannot upgrade directly to 14.8.X.
    You must perform a stepped upgrade first.
 
@@ -204,7 +204,7 @@ exit
 
    https://docs.chef.io/server/upgrades/
 
-   After performing the stepped upgrade, return here and continue these instructions at step 3.
+   After performing the stepped upgrade, return here and continue with step 4 below.
 
 1. Download the chef-server version 14.8.X upgrade package.
 
@@ -213,75 +213,77 @@ https://downloads.chef.io/tools/infra-server
 1. Stop services.
 
 ```
-# NOTE: umbrella scenarios stop rabbitmq, so I'm including that below.  Correct?  Incorrect?
-`sudo chef-server-ctl stop || sudo chef-server-ctl kill rabbitmq
+$ # NOTE: umbrella scenarios stop rabbitmq, so I'm including that below.  Correct?  Incorrect?
+$ sudo chef-server-ctl stop || sudo chef-server-ctl kill rabbitmq
 ```
 
+--------------------------------------------------------------
 1. WE MAY NOT USE THIS - THIS STEP MAY BE DELETED
 
    Move the postgresql directory to a safe location or it could be deleted and cause errors.
    Example:
 
 ```
-sudo mkdir /my-postgresql-dir/opt-opscode-embedded-postgresql
-sudo mv --verbose /opt/opscode/embedded/postgresql/* /my-postgresql-dir/opt-opscode-embedded-postgresql
+$ sudo mkdir /my-postgresql-dir/opt-opscode-embedded-postgresql
+$ sudo mv --verbose /opt/opscode/embedded/postgresql/* /my-postgresql-dir/opt-opscode-embedded-postgresql
 ```
+--------------------------------------------------------------
 
 1. Install the chef-server 14.8.X package.
 
 dpkg:
-`sudo dpkg -iEG /path/to/chef-server-core-<version>.deb`
+`$ sudo dpkg -iEG /path/to/chef-server-core-<version>.deb`
 
 rpm:
-`sudo rpm -U /path/to/chef-server-core-<version>.rpm`
+`$ sudo rpm -U /path/to/chef-server-core-<version>.rpm`
 
+--------------------------------------------------------------
 1. WE MAY NOT USE THIS - THIS STEP MAY BE DELETED
 
    Restore the previously-moved postgresql directory.
    Example:
 
-`sudo cp --force --recursive --verbose /my-postgresql-dir/opt-opscode-embedded-postgresql/* /opt/opscode/embedded/postgresql`
+`$ sudo cp --force --recursive --verbose /my-postgresql-dir/opt-opscode-embedded-postgresql/* /opt/opscode/embedded/postgresql`
+--------------------------------------------------------------
 
 1. Upgrade chef-server.
 
-`sudo CHEF_LICENSE='accept' chef-server-ctl upgrade`
+`$ sudo CHEF_LICENSE='accept' chef-server-ctl upgrade`
 
-1. If the upgrade failed, SKIP THIS STEP and continue at step 11 below.
-    If the upgrade was successful, start services, cleanup, and reindex the database.
+1. If the upgrade failed, SKIP THIS STEP and continue at step X below.
+   If the upgrade was successful, start services, cleanup, and reindex the database.
 ```
-sudo chef-server-ctl start
-sudo chef-server-ctl cleanup
-sudo $BINDIR/reindexdb --all
+$ sudo chef-server-ctl start
+$ sudo chef-server-ctl cleanup
+$ sudo /usr/bin/reindexdb --all
 ```
-You are now finished with the chef-server upgrade.  DO NOT PROCEED to step 11 below.
+You are now finished with the chef-server upgrade.  DO NOT PROCEED FURTHER.
 
 1. If the upgrade failed, and you are left with a corrupted chef-server and/or corrupted database,
     it is strongly recommended that you DO NOT UNDER ANY CIRCUMSTANCES RISK YOUR BACKUP OF THE DATABASE.
     You should take any and all steps in order to preserve the backup, including copying it to another disk.
 
-A. Reinstall the original version of chef-server you were using before attempting the upgrade process
+   Reinstall the original version of chef-server you were using before attempting the upgrade process
    (if you had to perform a stepped upgrade, install your original version of chef-server before the
    stepped upgrade, not any of the versions in the stepped upgrade process).  Again, it is recommended
    that you DO NOT RISK YOUR BACKUP OF THE DATABASE.  Use a separate disk from your backup for the
    installation.
 
-   Download chef-server here:
+   Download chef-server:
    https://docs.chef.io/server/install_server/
 
    Install instructions for chef-server:
    https://docs.chef.io/server/install_server/
 
-B. Consult the documentation on restore, and restore the database from the path where it was saved previously.
+1. Consult the documentation on restore, and restore the database from the path where it was saved previously.
    https://docs.chef.io/server/server_backup_restore/
 
    Example:
 `chef-server-ctl restore /var/opt/chef-backup/chef-backup-2021-06-11-18-59-19.tgz`
 
-
-
 # Draft Customer Instructions, External PostgreSQL Scenario
 
-Prepare the PostgreSQL database.
+Vacuum the PostgreSQL database.
 
 1. Log into the external PostgreSQL machine.
 
@@ -306,8 +308,9 @@ Backup the PostgreSQL database.
    https://blog.chef.io/migrating-chef-server-knife-ec-backup-knife-tidy
 
    If it is not already installed, install knife-ec-backup.  A sample session follows
-   (note that your install could differ, depending on the versions of your software,
-   the topology of your setup, your OS and distrubition, and a range of other factors):
+   (note that your steps could differ, depending on the versions of your software,
+   the topology of your setup, your OS and distrubition, and a range of other factors).
+   Example:
 ```
 $ apt-get update
 $ apt install ruby
@@ -318,8 +321,8 @@ $ apt-get -y install gcc postgresql libpq-dev
 $ /opt/chefdk/embedded/bin/gem install knife-ec-backup -- --with-pg-config=/opt/opscode/embedded/postgresql/9.6/bin/pg_config
 ```
 1. If it is not already configured, configure knife.  A sample session follows
-   (again, note that your configuration could differ, depending on a range of
-   factors):
+   (again, note that your steps could differ, depending on a range of factors).
+   Example:
 ```
 $ chef-server-ctl org-create 4thcafe 'Fourth Cafe, Inc.' --association_user janedoe --filename /tmp/4thcafe-validator.pem
 $ chef generate repo chef-repo
@@ -338,12 +341,12 @@ $ knife ssl fetch
 1. Backup the database.
    Example:
 ```
-$ mkdir /tmp/backup
-$ /opt/chefdk/embedded/bin/knife ec backup /tmp/backup
+$ mkdir /backup
+$ /opt/chefdk/embedded/bin/knife ec backup /backup
 ```
 Upgrade Chef Server.
 
-1. If you are running chef-server version 12.17.15 or greater, skip this step and proceed with step 3 below.
+1. If you are running chef-server version 12.17.15 or greater, skip this step and proceed with step X below.
    If you are running a chef-server release prior to 12.17.15, you cannot upgrade directly to 14.8.X.
    You must perform a stepped upgrade first.
 
@@ -353,7 +356,7 @@ Upgrade Chef Server.
 
    https://docs.chef.io/server/upgrades/
 
-   After performing the stepped upgrade, return here and continue these instructions at step 3.
+   After performing the stepped upgrade, return here and continue these instructions at step X below.
 
 1. Download the chef-server version 14.8.X upgrade package.
 
@@ -362,48 +365,49 @@ https://downloads.chef.io/tools/infra-server
 1. Stop services.
 
 ```
-# NOTE: umbrella scenarios stop rabbitmq, so I'm including that below.  Correct?  Incorrect?
-`sudo chef-server-ctl stop || sudo chef-server-ctl kill rabbitmq
+$ # NOTE: umbrella scenarios stop rabbitmq, so I'm including that below.  Correct?  Incorrect?
+$ sudo chef-server-ctl stop || sudo chef-server-ctl kill rabbitmq
 ```
 
+--------------------------------------------------------------
 1. WE MAY NOT USE THIS - THIS STEP MAY BE DELETED
 
-   Move the postgresql directory to a safe location or it could be deleted and cause errors.
+   Move the PostgreSQL directory to a safe location or it could be deleted and cause errors.
    Example:
 
 ```
-sudo mkdir /my-postgresql-dir/opt-opscode-embedded-postgresql
-sudo mv --verbose /opt/opscode/embedded/postgresql/* /my-postgresql-dir/opt-opscode-embedded-postgresql
+$ sudo mkdir /my-postgresql-dir/opt-opscode-embedded-postgresql
+$ sudo mv --verbose /opt/opscode/embedded/postgresql/* /my-postgresql-dir/opt-opscode-embedded-postgresql
 ```
+--------------------------------------------------------------
 
 1. Install the chef-server 14.8.X package.
 
 dpkg:
-`sudo dpkg -iEG /path/to/chef-server-core-<version>.deb`
+`$ sudo dpkg -iEG /path/to/chef-server-core-<version>.deb`
 
 rpm:
-`sudo rpm -U /path/to/chef-server-core-<version>.rpm`
+`$ sudo rpm -U /path/to/chef-server-core-<version>.rpm`
 
 1. WE MAY NOT USE THIS - THIS STEP MAY BE DELETED
 
    Restore the previously-moved postgresql directory.
    Example:
 
-`sudo cp --force --recursive --verbose /my-postgresql-dir/opt-opscode-embedded-postgresql/* /opt/opscode/embedded/postgresql`
+`$ sudo cp --force --recursive --verbose /my-postgresql-dir/opt-opscode-embedded-postgresql/* /opt/opscode/embedded/postgresql`
 
 1. Upgrade chef-server.
 
-`sudo CHEF_LICENSE='accept' chef-server-ctl upgrade`
+`$ sudo CHEF_LICENSE='accept' chef-server-ctl upgrade`
 
-1. If the upgrade failed, SKIP THIS STEP and continue at step 11 below.
-   If the upgrade was successful, start services and cleanup.
+1. IF THE UPGRADE WAS SUCCESSFUL, start services and cleanup.
 ```
-sudo chef-server-ctl start
-sudo chef-server-ctl cleanup
+$ sudo chef-server-ctl start
+$ sudo chef-server-ctl cleanup
 ```
-You are now finished with the chef-server upgrade.  Proceed to Upgrade PostgreSQL.
+You are now finished with the chef-server upgrade.  Proceed directly to the Upgrade PostgreSQL section.
 
-1. If the upgrade failed, and you are left with a corrupted chef-server and/or corrupted database,
+1. IF THE UPGRADE FAILED, and you are left with a corrupted chef-server and/or corrupted database,
     it is strongly recommended that you DO NOT UNDER ANY CIRCUMSTANCES RISK YOUR BACKUP OF THE DATABASE.
     You should take any and all steps in order to preserve the backup, including copying it to another disk.
 
@@ -423,32 +427,36 @@ You are now finished with the chef-server upgrade.  Proceed to Upgrade PostgreSQ
    https://blog.chef.io/migrating-chef-server-knife-ec-backup-knife-tidy
 
    Example:
-`/opt/chefdk/embedded/bin/knife ec restore /tmp/backup/`
+`$ /opt/chefdk/embedded/bin/knife ec restore /backup/`
 
 1. Do not proceed further until you have an uncorrupted Chef Server upgraded to version X.Y.Z,
    and an uncorrupted PostgreSQL database.
 
 Upgrade PostgreSQL
 
-
 1. Log out of the chef-server machine.
 
 1. Log into the external PostgreSQL machine.
 
 1. Update packages and install the new PostgreSQL 13.3.
-[@Shahid, need more instructions here, and a code snippet]
+   Example (Ubuntu):
+```
+$ sudo apt-get update
+$ sudo apt-get install postgresql-13
+```
+
 1. Check if there are any differences in the config files.  Make sure to update them if required.
 ```
-diff /etc/postgresql/12/main/postgresql.conf /etc/postgresql/13/main/postgresql.conf
-diff /etc/postgresql/12/main/pg_hba.conf /etc/postgresql/13/main/pg_hba.conf
+$ diff /etc/postgresql/12/main/postgresql.conf /etc/postgresql/13/main/postgresql.conf
+$ diff /etc/postgresql/12/main/pg_hba.conf /etc/postgresql/13/main/pg_hba.conf
 ```
 1. Stop the PostgreSQL service.
-`sudo systemctl stop postgresql.service`
+`$ sudo systemctl stop postgresql.service`
 1. Log in as the postgres user.
-`su postgres`
+`$ su postgres`
 1. Check clusters (notice the --check argument, this will not change any data).
 ```
-/usr/lib/postgresql/13/bin/pg_upgrade \
+$ /usr/lib/postgresql/13/bin/pg_upgrade \
   --old-datadir=/var/lib/postgresql/9.6/main \
   --new-datadir=/var/lib/postgresql/13/main \
   --old-bindir=/usr/lib/postgresql/9.6/bin \
@@ -459,7 +467,7 @@ diff /etc/postgresql/12/main/pg_hba.conf /etc/postgresql/13/main/pg_hba.conf
 ```
 1. Migrate the data (without the --check argument).
 ```
-/usr/lib/postgresql/13/bin/pg_upgrade \
+$ /usr/lib/postgresql/13/bin/pg_upgrade \
   --old-datadir=/var/lib/postgresql/9.6/main \
   --new-datadir=/var/lib/postgresql/13/main \
   --old-bindir=/usr/lib/postgresql/9.6/bin \
@@ -467,22 +475,57 @@ diff /etc/postgresql/12/main/pg_hba.conf /etc/postgresql/13/main/pg_hba.conf
   --old-options '-c config_file=/etc/postgresql/9.6/main/postgresql.conf' \
   --new-options '-c config_file=/etc/postgresql/13/main/postgresql.conf'
 ```
-1. Go back to the regular user.
-`exit`
+1. Log out of the postgres user.
+`$ exit`
 1. Swap the ports for the old and new PostgreSQL versions.
 ```
-sudo vim /etc/postgresql/13/main/postgresql.conf
-# ...and change "port = 5433" to "port = 5432"
+$ sudo vim /etc/postgresql/13/main/postgresql.conf
+# change "port = 5433" to "port = 5432"
 
-sudo vim /etc/postgresql/9.6/main/postgresql.conf
-# ...and change "port = 5432" to "port = 5433"
+$ sudo vim /etc/postgresql/9.6/main/postgresql.conf
+# change "port = 5432" to "port = 5433"
 ```
 1. Start the PostgreSQL service.
-`sudo systemctl start postgresql.service`
-1. Log in as the postgres user again and Check the new PostgreSQL version.
+`$ sudo systemctl start postgresql.service`
+
+1. Log in as the postgres user again and confirm that the new PostgreSQL version is 13.3.
 ```
-sudo su postgres
-psql -c "SELECT version();"
+$ sudo su postgres
+$ psql -c "SELECT version();"
+                                                                   version
+---------------------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 13.3 (Ubuntu 13.3-1.pgdg16.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 5.4.0-6ubuntu1~16.04.12) 5.4.0 20160609, 64-bit
+(1 row)
 ```
-1. log in to the chef-server box and see the status
-`chef-server-ctl status`
+1. Run reindexdb.  Example:
+```
+$ /usr/bin/reindexdb --all
+reindexdb: reindexing database "bifrost"
+reindexdb: reindexing database "oc_id"
+reindexdb: reindexing database "opscode_chef"
+reindexdb: reindexing database "postgres"
+reindexdb: reindexing database "template1"
+```
+
+1. Log out of the external PostgreSQL machine.
+
+1. Log into the chef-server machine.
+
+1. Check the status of chef-server.  PostgreSQL should be connected.
+```
+$ sudo chef-server-ctl status
+-------------------
+ Internal Services
+-------------------
+run: bookshelf: (pid 15763) 219163s; run: log: (pid 16559) 228464s
+run: elasticsearch: (pid 15797) 219162s; run: log: (pid 16345) 228507s
+run: nginx: (pid 15901) 219162s; run: log: (pid 16745) 228452s
+run: oc_bifrost: (pid 15909) 219161s; run: log: (pid 16237) 228519s
+run: oc_id: (pid 15915) 219161s; run: log: (pid 16255) 228513s
+run: opscode-erchef: (pid 15948) 219160s; run: log: (pid 16673) 228458s
+run: redis_lb: (pid 15952) 219160s; run: log: (pid 16779) 228445s
+-------------------
+ External Services
+-------------------
+run: postgresql: connected OK to 10.0.11.0:5432
+```
