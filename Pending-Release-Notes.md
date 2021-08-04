@@ -6,6 +6,8 @@ The embedded PostgreSQL server used to store Chef Infra object data has been upd
 
 #### How to Upgrade
 
+ADD WORDS HERE
+
 ### Other Minor Updates
 
 - Improved help documentation and output for `chef-server-ctl` commands.
