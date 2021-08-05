@@ -6,7 +6,7 @@ The embedded PostgreSQL server used to store Chef Infra object data has been upd
 
 #### How to Upgrade
 
-ADD WORDS HERE
+As part of the upgrade to PostgreSQL 13.3, a database upgrade needs to be performed. This upgrade will be performed automatically when running `chef-server-ctl upgrade`, but we do suggest backing up the server first and performing a vacuum to reduce the data size. See our [Chef Infra Server 14.8 Upgrade Documentation ](https://docs.chef.io/server/upgrades/#upgrading-to-14x) for details on the process and estimated timing.
 
 ### Other Minor Updates
 
