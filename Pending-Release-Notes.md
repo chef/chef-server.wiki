@@ -1,7 +1,7 @@
 ## Bug Fixes
 
 - Resolved deprecation warnings when performing database upgrades.
-- Resolved failures to properly detect some external PostgreSQL installs
+- Resolved failures to properly detect some external PostgreSQL installs.
 
 ## Security
 
@@ -15,7 +15,7 @@ Updated PostgreSQL from 13.3 to 13.4 to resolve a large number of bugs as well a
 
 ### OpenJDK JRE
 
-Updated OpenJDK JRE used to run Elasticsearch from 11.0.11+9 to 11.0.12+7 to resolve a large number of bugs as well as the following CVEs:
+Updated OpenJDK JRE used to run Elasticsearch from 11.0.11+9 to 11.0.12+7 to resolve a large number of bugs, as well as the following CVEs:
 
 - CVE-2021-2341
 - CVE-2021-2369
