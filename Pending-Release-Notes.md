@@ -1,6 +1,7 @@
-## Enhancements
-
+## New Features
+-
+## Improvements
+-
 ## Bug Fixes
-
-## Security
-
+-
+## Backward Incompatibilities
