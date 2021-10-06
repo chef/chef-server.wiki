@@ -12,4 +12,4 @@
 
 ### Nokogiri
 
-Nokogiri has been updated from 1.11.7 to 1.12.5 in order to resolve CVE-2021-41098. This CVE did not impact Chef Infra Server, but would show up on vulnerability scanners.
+Nokogiri has been updated from 1.11.7 to 1.12.5 in order to resolve CVE-2021-41098. This CVE only impacted users of JRuby, which Chef Infra Server uses, but the older release would show up on vulnerability scanners as an issue to resolve.
