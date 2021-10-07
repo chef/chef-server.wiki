@@ -10,6 +10,10 @@
 
 ## Security
 
+### Email Changes via OC-ID
+
+User email changes via the OC-ID API will now send confirmation e-mails to ensure the user owns the e-mail.
+
 ### Nokogiri
 
 Nokogiri has been updated from 1.11.7 to 1.12.5 in order to resolve CVE-2021-41098. This CVE only impacted users of JRuby, which Chef Infra Server does not use, but the older release would show up on vulnerability scanners as an issue to resolve.
