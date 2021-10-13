@@ -8,6 +8,12 @@
 
 - Fixed a failure to install server add-ons on Amazon Linux 2.
 
+## Packaging
+
+### Ubuntu 16.04
+
+We are once again producing Chef Infra Server packages for Ubuntu 16.04 now that this release is no longer EOL.
+
 ## Security
 
 ### Email Changes via OC-ID
