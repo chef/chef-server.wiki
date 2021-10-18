@@ -22,6 +22,10 @@ For example:
 }
 ```
 
+### nginx Process As Non-Root User
+
+The Chef Infra Server `nginx` process can now be run as a non-root user for improved security. To enable this set `default['private_chef']['nginx']['nginx_no_root']` to `true`.
+
 ## Bug Fixes
 
 - Add-ons now properly install on Amazon Linux
