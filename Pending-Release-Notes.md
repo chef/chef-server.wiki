@@ -1,5 +1,31 @@
 ## New Features
--
+
+### Policy Revisions API now includes Policy Groups
+
+We've updated the Policy Revisions API at `/organizations/[organization_id]/policies/[policy_name/revisions/[revision_id]` to show the Policy Groups the specified Policyfile revision exists in. A new `policy_group_list` array is returned in the existing API:
+
+For example:
+```json
+{
+    "revision_id": "909c26701e291510eacdc6c06d626b9fa5350d25",
+    "name": "some_policy_name",
+    "run_list": [
+    "recipe[policyfile_demo::default]"
+    ],
+    "cookbook_locks": {
+    "policyfile_demo": {
+        "identifier": "f04cc40faf628253fe7d9566d66a1733fb1afbe9",
+        "version": "1.2.3"
+    }
+    },
+    "policy_group_list": ["some_policy_group"]
+}
+```
+
+## Bug Fixes
+
+- Add-ons now properly install on Amazon Linux
+
 ## Improvements
 
 - Improved logging in `chef-server-ctl reconfigure`.
