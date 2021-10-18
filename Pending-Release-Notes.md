@@ -22,10 +22,6 @@ For example:
 }
 ```
 
-### nginx Process As Non-Root User
-
-The Chef Infra Server `nginx` process can now be run as a non-root user for improved security. To enable this set `default['private_chef']['nginx']['nginx_no_root']` to `true`.
-
 ## Improvements
 
 - Improved logging in `chef-server-ctl reconfigure`.
@@ -41,6 +37,10 @@ The Chef Infra Server `nginx` process can now be run as a non-root user for impr
 We are once again producing Chef Infra Server packages for Ubuntu 16.04 now that this release is no longer EOL.
 
 ## Security
+
+### nginx Process As Non-Root User
+
+The Chef Infra Server `nginx` process can now be run as a non-root user for improved security. To enable this set `default['private_chef']['nginx']['nginx_no_root']` to `true`.
 
 ### x-ops-api-info Header Disabled by Default
 
