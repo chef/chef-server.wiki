@@ -42,6 +42,10 @@ We are once again producing Chef Infra Server packages for Ubuntu 16.04 now that
 
 ## Security
 
+### x-ops-api-info header disabled by default
+
+The `x-ops-api-info` header included information on the running release of Chef Infra Server, which could aid attackers in determining potential vulnerabilities. This header is now disabled by default and can be enabled with a new `default['private_chef']['opscode-erchef']['include_x_ops_api_info']` configuration option.
+
 ### Email Changes via OC-ID
 
 User email changes via the OC-ID API will now send confirmation e-mails to ensure the user owns the e-mail.
