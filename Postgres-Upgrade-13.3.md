@@ -173,6 +173,12 @@ psql -c "SELECT version();"
 11. log in to the chef-server box and see the status
 `chef-server-ctl status`
 
+# RDS Postgres
+### create steps
+https://aws.amazon.com/getting-started/hands-on/create-connect-postgresql-db/
+### upgrade steps
+https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.PostgreSQL.html
+
 # Draft Customer Instructions, Standalone Scenario
 
 1. It is strongly recommended to run vacuum full before starting the upgrade.
