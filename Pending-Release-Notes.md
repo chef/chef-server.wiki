@@ -28,13 +28,13 @@ To enable this new caching layer set `opscode_erchef['cbv_cache_enabled'] = true
 
 Our benchmarking has shown the following performance improvements when this feature is enabled:
 
-#### 7,000 nodes / 15min check-in interval
+#### 7,000 nodes / 15 minute check-in interval
 
 - CPU usage reduced from 1800-2000% to 150-200%
 - Load average reduced from 25 to 5-6
 - Response time reduced from 2-5s to 0.2-1.1s
 
-#### 40,000 nodes / 15min check-in interval
+#### 40,000 nodes / 15 minute check-in interval
 
 With caching enabled the system was able to support Chef Infra Client check-ins with a 1000%-1200% CPU usage, a load average of 19, and a response time of 0.2s - 3s. Without caching enabled this server failed to run within a minute.
 
