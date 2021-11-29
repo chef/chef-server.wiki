@@ -22,7 +22,7 @@ The `chef-server-ctl` command has been improved to support communication with th
 
 ### cookbook_versions API caching
 
-You can now enable optional caching in the `cookbook_versions` API endpoint used during each non-Policyfile Chef Infra Client check-in to assemble the cookbooks to be run by the node. Enabling this new caching, can greatly improve the performance of Chef Infra Servers with a large number of nodes doing frequent checking. As always we highly recommend Policyfiles for users running a large number of Chef Infra Client nodes on their server as this entirely removes the need to depsolve on the Chef Infra Server.
+You can now enable optional caching in the `cookbook_versions` API endpoint used during each non-Policyfile Chef Infra Client check-in to assemble the cookbooks to be run by the node. Enabling this new caching can greatly improve the performance of Chef Infra Servers with a large number of nodes doing frequent checking. As always we highly recommend Policyfiles for users running a large number of Chef Infra Client nodes on their server as this entirely removes the need to depsolve on the Chef Infra Server.
 
 To enable this new caching layer set `opscode_erchef['cbv_cache_enabled'] = true` in your `chef-server.rb` config file and run `chef-server-ctl reconfigure`.
 
