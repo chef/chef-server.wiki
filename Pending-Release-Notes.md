@@ -18,7 +18,7 @@ Chef Infra Server can now be configured to use HTTP basic authentication against
 
 The `chef-server-ctl` command has been improved to support communication with the underlying Chef Infra Server API when MTLS is enabled. 
 
-## Performance Enhancements
+## Performance
 
 ### cookbook_versions API caching
 
