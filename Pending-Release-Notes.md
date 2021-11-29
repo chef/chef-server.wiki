@@ -18,6 +18,10 @@ Chef Infra Server can now be configured to use HTTP basic authentication against
 
 The `chef-server-ctl` command has been improved to support communication with the underlying Chef Infra Server API when MTLS is enabled. 
 
+### Limiting Maximum Requests to opscode-authz Service
+
+You can now limit the maximum number of requests per connection in `oc_chef_authz` with the new `chef-server.rb` attribute `oc_chef_authz['max_connection_request_limit']`. This value defaults to 100.
+
 ## Performance
 
 ### cookbook_versions API caching
