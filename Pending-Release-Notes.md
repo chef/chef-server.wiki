@@ -9,6 +9,7 @@ The `chef-server-ctl` command has been improved to support communication with th
 
 ## Bug Fixes
 
+- Log rotation failures introduced in Chef Infra Server 14.10 have been resolved.
 
 ## Performance
 
