@@ -3,6 +3,9 @@
 
 ## Improvements
 
+### chef-server-ctl MTLS Support
+
+The `chef-server-ctl` command has been improved to support communication with the underlying Chef Infra Server API when MTLS is enabled. 
 
 ## Bug Fixes
 
