@@ -20,7 +20,7 @@ The `chef-server-ctl` command has been improved to support communication with th
 
 ### Limiting Maximum Requests to opscode-authz Service
 
-You can now limit the maximum number of requests per connection in `oc_chef_authz` with the new `chef-server.rb` attribute `oc_chef_authz['max_connection_request_limit']`. This value defaults to 100.
+You can now limit the maximum number of requests per connection in the `opscode-authz` service with the new `chef-server.rb` attribute `oc_chef_authz['max_connection_request_limit']`. This value defaults to 100.
 
 ## Performance
 
