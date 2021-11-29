@@ -10,7 +10,17 @@ Chef Infra Server can now be configured to use HTTP basic authentication against
 
 ## Improvements
 
-### Optional cookbook_versions API caching
+### chef-server-ctl MTLS Support
+
+The `chef-server-ctl` command has been improved to support communication with the underlying Chef Infra Server API when MTLS is enabled. 
+
+## Bug Fixes
+
+- Log rotation failures introduced in Chef Infra Server 14.10 have been resolved.
+
+## Performance
+
+### cookbook_versions API caching
 
 You can now enable optional caching in the `cookbook_versions` API endpoint used during each non-Policyfile Chef Infra Client check-in to assemble the cookbooks to be run by the node. Enabling this new caching, can greatly improve the performance of Chef Infra Servers with a large number of nodes doing frequent checking. As always we highly recommend Policyfiles for users running a large number of Chef Infra Client nodes on their server as this entirely removes the need to depsolve on the Chef Infra Server.
 
@@ -27,16 +37,6 @@ Our benchmarking has shown the following performance improvements when this feat
 #### 40,000 nodes / 15min check-in interval
 
 With caching enabled the system was able to support Chef Infra Client check-ins with a 1000%-1200% CPU usage, a load average of 19, and a response time of 0.2s - 3s. Without caching enabled this server failed to run within a minute.
-
-### chef-server-ctl MTLS Support
-
-The `chef-server-ctl` command has been improved to support communication with the underlying Chef Infra Server API when MTLS is enabled. 
-
-## Bug Fixes
-
-- Log rotation failures introduced in Chef Infra Server 14.10 have been resolved.
-
-## Performance
 
 ### chef-server-ctl reconfigure
 
