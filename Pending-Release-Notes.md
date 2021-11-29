@@ -7,7 +7,11 @@
 ## Bug Fixes
 
 
-## Packaging
+## Performance
+
+### chef-server-ctl reconfigure
+
+The `chef-server-ctl reconfigure` command has been improved to execute faster by skipping unnecessary upgrade steps.
 
 
 ## Security
