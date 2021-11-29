@@ -4,9 +4,9 @@
 
 Chef Infra Server can now be configured to use HTTP basic authentication against external Elasticsearch instances for improved security. To enable this authentication set the following attributes in your `chef-server.rb` config file and run `chef-server-ctl reconfigure`:
 
-- ['opscode-erchef']['search_auth_enabled'] = true
-- ['opscode-erchef']['search_auth_username'] = 'example_username'
-- ['opscode-erchef']['search_auth_password'] = 'example_password'
+- opscode-erchef['search_auth_enabled'] = true
+- opscode-erchef['search_auth_username'] = 'example_username'
+- opscode-erchef['search_auth_password'] = 'example_password'
 
 ## Improvements
 
