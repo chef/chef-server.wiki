@@ -50,7 +50,6 @@ With caching enabled the system was able to support Chef Infra Client check-ins 
 
 The `chef-server-ctl reconfigure` command has been improved to execute faster by skipping unnecessary upgrade steps.
 
-
 ## Security
 
 ### Ruby 2.7.5
