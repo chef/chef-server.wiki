@@ -34,8 +34,6 @@ You can now enable optional caching in the `cookbook_versions` API endpoint used
 
 To enable this new caching layer set `opscode_erchef['cbv_cache_enabled'] = true` in your `chef-server.rb` config file and run `chef-server-ctl reconfigure`.
 
-Our benchmarking has shown the following performance improvements when this feature is enabled:
-
 ### chef-server-ctl reconfigure
 
 The `chef-server-ctl reconfigure` command has been improved to execute faster by skipping unnecessary upgrade steps.
