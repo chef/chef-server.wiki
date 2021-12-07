@@ -1,5 +1,4 @@
-# High CPU usage
-### Logs investigation
+# Logs investigation
 1. Identify which service is using more CPU/Memory. Go through the Access logs from nginx for indentifing the max time taking request.
    `status=200; req_time=346924; rdbms_time=267; rdbms_count=6; authz_time=91; authz_count=3; depsolver_time=146; depsolver_count=1`
 2. Find the different response types from the access logs using the below command. 
@@ -31,7 +30,7 @@
 7. This handy little escript converts the trace to callgrind format:
    `https://github.com/isacssouza/erlgrind`
 
-### Load testing setup
+# Load testing setup
 1. Setup chef-server & 4 load servers in the AWS console using below AMI's
    ```
    chef-server-load-test-03122021(ami-0e2ad9ec5256c7b4c)
