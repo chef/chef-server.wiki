@@ -147,3 +147,8 @@ liveness_agent = false
 ```
 4. Start the load using the below command. For more information please read the chef-load readme file(https://github.com/chef/chef-load#readme)
 `./chef-load -c chef-load.toml -i 1 -a 0 -n 10 -p load1a -R .01 start`
+### Chef Server benchmark details
+
+
+### Setup Datadog for realtime metrics
+
