@@ -1,6 +1,3 @@
-# Problem Statement :
-Chef Server is using more CPU after upgrading to 14.X from 12.X under heavy load.
-
 # High CPU usage
 ### Logs investigation
 1. Identify which service is using more service. Go through the Access logs from nginx for indentifing the max time taking services.
@@ -34,7 +31,7 @@ Chef Server is using more CPU after upgrading to 14.X from 12.X under heavy load
 7. This handy little escript converts the trace to callgrind format:
    `https://github.com/isacssouza/erlgrind`
 
-### Load setup for testing
+### Load testing setup
 1. Setup chef-server & 4 load servers in the AWS console using below AMI's
    ```
    chef-server-load-test-03122021(ami-0e2ad9ec5256c7b4c)
