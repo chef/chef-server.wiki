@@ -52,10 +52,10 @@ chef-server-ctl org-user-add -a test1 testuser1
 Copy the pem's to local and then to load servers
 scp -i ~/.ssh/aws-shared-chef-infra-server.pem ubuntu@52.53.176.180:/home/ubuntu/*.pem .
 
-scp -i ~/.ssh/aws-shared-chef-infra-server.pem *.pem ubuntu@54.241.71.101:/home/ubuntu/testing-12.3.1
-scp -i ~/.ssh/aws-shared-chef-infra-server.pem *.pem ubuntu@184.169.252.217:/home/ubuntu/testing-12.3.1
-scp -i ~/.ssh/aws-shared-chef-infra-server.pem *.pem ubuntu@54.177.170.21:/home/ubuntu/testing-12.3.1
-scp -i ~/.ssh/aws-shared-chef-infra-server.pem *.pem ubuntu@3.101.121.52:/home/ubuntu/testing-12.3.1
+scp -i ~/.ssh/aws-shared-chef-infra-server.pem *.pem ubuntu@54.241.71.101:/home/ubuntu/
+scp -i ~/.ssh/aws-shared-chef-infra-server.pem *.pem ubuntu@184.169.252.217:/home/ubuntu/
+scp -i ~/.ssh/aws-shared-chef-infra-server.pem *.pem ubuntu@54.177.170.21:/home/ubuntu/
+scp -i ~/.ssh/aws-shared-chef-infra-server.pem *.pem ubuntu@3.101.121.52:/home/ubuntu/
 ```
 3. update the chef-load.toml with chef server & other details.
 ```
@@ -91,19 +91,7 @@ node_replacement_rate = 0
 
 # feel free to add to these these to simulate different node types . I'll be updating
 # ours shortly to incorproate the new roles/cookbooks recently provided. 
-run_lists = [
-  [ "role[fb_base]", "role[fb_middleware]", "role[chef_tier]" ],
-  [ "role[fb_base]", "role[fb_middleware]", "role[rsw_tier]" ],
-  [ "role[fb_base]", "role[fb_middleware]", "role[rtsw_tier]" ],
-  [ "role[fb_base]", "role[biz_tier]" ],
-  [ "role[fb_base]", "role[fboss_tier]" ],
-  [ "role[fb_base]", "role[sparefullweb_tier]"],
-  [ "role[fb_base]", "role[perforce_tier]"  ],
-  [ "role[fb_base]", "role[udb_tier]"  ],
-  [ "role[fb_base]", "role[eb_tier]" ],
-  [ "role[fb_base]", "role[dns_tier]" ],
-  [ "role[fb_base]", "role[orderdb_tier]" ],
-]
+run_lists = []
 
 # never, first, always
 download_cookbooks = "always"
