@@ -1,6 +1,6 @@
 # High CPU usage
 ### Logs investigation
-1. Identify which service is using more service. Go through the Access logs from nginx for indentifing the max time taking services.
+1. Identify which service is using more CPU/Memory. Go through the Access logs from nginx for indentifing the max time taking request.
    `status=200; req_time=346924; rdbms_time=267; rdbms_count=6; authz_time=91; authz_count=3; depsolver_time=146; depsolver_count=1`
 2. Find the different response types from the access logs using the below command. 
    `awk '{print $9}' /var/log/opscode/nginx/access.log | sort | uniq -c | sort -rn`
@@ -17,7 +17,7 @@
    280 rps
    ```
 4. For example considering depsolver is taking more time for response.
-5. Run the fprof for finding which function is the rootcause for longer response in the erchef console.
+5. Run the fprof for finding which function is taking more time in the erchef console.
    `redbug:start("chef_wm_depsolver:make_json_list", [{print_file, "/tmp/redbug.out"}, {file_size, 150}, {msgs,1}]).`
 6. This captures one execution of `make_json_list` and prints the function args to file.Next, I had to edit the file (redbug.out) to make it a 
    valid erlang term - so removing the function call, and basically just leaving behind the argument I cared about -- the single long list of 
