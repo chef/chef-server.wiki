@@ -2,7 +2,7 @@
 
 ### Elasticsearch 6.0.21
 
-Updated Elasticsearch from 6.0.18 to 6.0.21 to resolve CVE-2021-44228 (Log4j remote code execution). Elastic has stated that Elasticsearch is not vulnerable to CVE-2021-44228, but they have removed JNDI lookups by setting `log4j2.formatMsgNoLookups` to `true` and by patching log4j to remove the `JndiLookup` class entirely.
+Updated Elasticsearch from 6.0.18 to 6.0.21 to resolve CVE-2021-44228 (Log4j remote code execution). [Elastic has stated](https://discuss.elastic.co/t/apache-log4j2-remote-code-execution-rce-vulnerability-cve-2021-44228-esa-2021-31/291476) that Elasticsearch is not vulnerable to CVE-2021-44228, but they have removed JNDI lookups by setting `log4j2.formatMsgNoLookups` to `true` and by patching log4j to remove the `JndiLookup` class entirely.
 
 ### Redis 5.0.14
 
