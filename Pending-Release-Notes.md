@@ -3,4 +3,4 @@
 - URI updates in sqitch plan for resolving Chef Server version update issue in Automate.
 ## Security
 ### HTTP headers 
-<p> HTTP security headers have been updated to resolve the security vulnerability. </p>
+- HTTP security headers have been updated to resolve the security vulnerability.
