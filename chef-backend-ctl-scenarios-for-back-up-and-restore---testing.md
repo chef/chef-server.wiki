@@ -6,6 +6,7 @@
 
 ## Steps taken to test backup and restore
 1. create a umbrella for backup
+
 `SCENARIO=chef-backend PLATFORM=ubuntu-18.04 INSTALL_VERSION=14.11.31 UPGRADE_VERSION=14.11.36 BACKEND_VERSION=2.2.0 ENABLE_IPV6=false ENABLE_ADDON_PUSH_JOBS=false ENABLE_GATHER_LOGS_TEST=false ENABLE_PEDANT_TEST=false ENABLE_PSQL_TEST=false ENABLE_SMOKE_TEST=false ENABLE_IPV6=false make apply`
 
 2. add data
@@ -22,7 +23,9 @@
 `chef-server-ctl backup`
 
 4. do the restore
+
 `chef-backend-ctl restore /var/opt/chef-backup/chef-backup-2022-01-07-11-52-19.tgz `
+
 got the following error
 
 ```
