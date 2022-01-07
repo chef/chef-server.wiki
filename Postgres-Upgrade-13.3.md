@@ -6,21 +6,25 @@ Code for upgrades: https://github.com/chef/chef-server/blob/master/docs-chef-io/
 ### Upgrade steps
 1. It is strongly recommended to run Vacuum full for smooth upgrade
    `$BINDIR/vacuumdb --all –full`
-2. Stop the chef-server
+2. Run `ANALYZE` on the PostgreSQL database.This process gathers statistics for the query planner to create the most efficient query execution 
+   paths. Accurate statistics will help the planner to choose the most appropriate query plan, and thereby improve the speed of query 
+   processing.
+   `$BINDIR/vacuumdb --all --analyze-only`
+3. Stop the chef-server
    `chef-server-ctl stop`
-3. Download the upgrade build (14.6.33+20210719175317 used for testing)
-4. Install the package
+4. Download the upgrade build (14.6.33+20210719175317 used for testing)
+5. Install the package
    `dpkg -iEG /path/to/chef-server-core-<version>.deb`
    or
    `rpm -Uvh --nopostun /path/to/chef-server-core-<version>.rpm`
-5. Upgrade the chef-server
+6. Upgrade the chef-server
   `CHEF_LICENSE='accept' chef-server-ctl upgrade`
-6. Start and cleanse the chef-server
+7. Start and cleanse the chef-server
    ```
    chef-server-ctl start
    chef-server-ctl cleanup
    ```
-7. Reindex the database
+8. Reindex the database
    `$BINDIR/reindexdb --all`
 
 ### Testing data
