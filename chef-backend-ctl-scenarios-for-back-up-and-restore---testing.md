@@ -169,6 +169,80 @@ ip-10-0-4-86    10.0.4.86    8d7db929361e812c3e0964f17b90096a  follower  followe
 root@ip-10-0-10-189:~# 
 ```
 
+### status of the FE at this point
+```
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# chef-server-ctl status
+-------------------
+ Internal Services 
+-------------------
+run: bookshelf: (pid 18182) 5093s; run: log: (pid 17978) 5140s
+run: haproxy: (pid 18131) 5094s; run: log: (pid 3311) 5194s
+run: nginx: (pid 2380) 4703s; run: log: (pid 18113) 5108s
+run: oc_bifrost: (pid 18136) 5094s; run: log: (pid 17792) 5174s
+run: oc_id: (pid 18159) 5093s; run: log: (pid 17825) 5166s
+run: opscode-erchef: (pid 18265) 5092s; run: log: (pid 18075) 5136s
+run: redis_lb: (pid 2099) 4757s; run: log: (pid 18321) 5091s
+-------------------
+ External Services 
+-------------------
+
+down: elasticsearch: failed to connect to http://127.0.0.1:9200: 404 "Not Found"
+
+run: postgresql: connected OK to 127.0.0.1:5432
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# chef-server-ctl user-list; chef-server-ctl org-list;
+WARN: Server returned error 503 for https://127.0.0.1/users, retrying 1/5 in 4s
+WARN: Server returned error 503 for https://127.0.0.1/users, retrying 2/5 in 8s
+^CTraceback (most recent call last):
+	7: from /usr/bin/chef-server-ctl:180:in `<main>'
+	6: from /usr/bin/chef-server-ctl:180:in `load'
+	5: from /opt/opscode/embedded/lib/ruby/gems/2.7.0/gems/chef-server-ctl-1.1.0/bin/chef-server-ctl:337:in `<top (required)>'
+	4: from /opt/opscode/embedded/lib/ruby/gems/2.7.0/gems/omnibus-ctl-0.6.4/lib/omnibus-ctl.rb:745:in `run'
+	3: from /opt/opscode/embedded/lib/ruby/gems/2.7.0/gems/omnibus-ctl-0.6.4/lib/omnibus-ctl.rb:203:in `block in add_command_under_category'
+	2: from /opt/opscode/embedded/lib/ruby/gems/2.7.0/gems/chef-server-ctl-1.1.0/plugins/wrap-knife-opc.rb:43:in `block (2 levels) in load_file'
+	1: from /opt/opscode/embedded/lib/ruby/gems/2.7.0/gems/omnibus-ctl-0.6.4/lib/omnibus-ctl.rb:237:in `run_command'
+/opt/opscode/embedded/lib/ruby/gems/2.7.0/gems/omnibus-ctl-0.6.4/lib/omnibus-ctl.rb:237:in `system': Interrupt
+
+root@ip-10-0-10-216:~# 
+```
+
+### update the FE
+1. update the `chef_backend_members` in `/etc/opscode/chef-server.rb` by having only the working nodes of the new cluster
+2. `chef-server-ctl reconfigure`
+3. The status is as follows
+```
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# chef-server-ctl status
+-------------------
+ Internal Services 
+-------------------
+run: bookshelf: (pid 18182) 5372s; run: log: (pid 17978) 5419s
+run: haproxy: (pid 18893) 129s; run: log: (pid 3311) 5473s
+run: nginx: (pid 18896) 128s; run: log: (pid 18113) 5387s
+run: oc_bifrost: (pid 18136) 5373s; run: log: (pid 17792) 5453s
+run: oc_id: (pid 18159) 5372s; run: log: (pid 17825) 5445s
+run: opscode-erchef: (pid 18265) 5371s; run: log: (pid 18075) 5415s
+run: redis_lb: (pid 18888) 129s; run: log: (pid 18321) 5370s
+-------------------
+ External Services 
+-------------------
+
+run: elasticsearch: connected OK to http://127.0.0.1:9200
+
+run: postgresql: connected OK to 127.0.0.1:5432
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# chef-server-ctl user-list; chef-server-ctl org-list;
+ERROR: Failed to authenticate to https://127.0.0.1:443 as pivotal with key /tmp/latovip20220111-18917-ywu2fo
+Response:  Failed to authenticate as 'pivotal'. Ensure that your node_name and client key are correct.
+ERROR: Failed to authenticate to https://127.0.0.1:443 as pivotal with key /tmp/latovip20220111-18921-t26put
+Response:  Failed to authenticate as 'pivotal'. Ensure that your node_name and client key are correct.
+root@ip-10-0-10-216:~# 
+```
+ 
+
 ### got the following error on the front end
 ```
 root@ip-10-0-10-49:~# 
@@ -180,13 +254,35 @@ Response:  Failed to authenticate as 'pivotal'. Ensure that your node_name and c
 root@ip-10-0-10-49:~# 
 root@ip-10-0-10-49:~# 
 ```
-
-### after chef-server-ctl cleanse on the FE
+4. do cleanse and reconfigure `chef-server-ctl cleanse`, make sure you have the proper chef-server.rb and then`chef-server-ctl reconfigure`
+5. the status is fine, but the data is missing
 ```
-root@ip-10-0-10-49:~# 
-root@ip-10-0-10-49:~# chef-server-ctl user-list; chef-server-ctl org-list;
-ERROR: CONFIGURATION ERROR:Specified config file /etc/opscode/pivotal.rb does not exist
-ERROR: CONFIGURATION ERROR:Specified config file /etc/opscode/pivotal.rb does not exist
-root@ip-10-0-10-49:~# 
-root@ip-10-0-10-49:~#
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# chef-server-ctl status
+-------------------
+ Internal Services 
+-------------------
+run: bookshelf: (pid 19206) 37s; run: log: (pid 18839) 210s
+run: haproxy: (pid 19099) 39s; run: log: (pid 3694) 238s
+run: nginx: (pid 19202) 37s; run: log: (pid 19068) 48s
+run: oc_bifrost: (pid 19104) 39s; run: log: (pid 18659) 222s
+run: oc_id: (pid 19138) 38s; run: log: (pid 18771) 216s
+run: opscode-erchef: (pid 19214) 37s; run: log: (pid 18838) 210s
+run: redis_lb: (pid 19094) 41s; run: log: (pid 19249) 36s
+-------------------
+ External Services 
+-------------------
+
+run: elasticsearch: connected OK to http://127.0.0.1:9200
+
+run: postgresql: connected OK to 127.0.0.1:5432
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# chef-server-ctl user-list; chef-server-ctl org-list;
+pivotal
+
+root@ip-10-0-10-216:~# 
 ```
