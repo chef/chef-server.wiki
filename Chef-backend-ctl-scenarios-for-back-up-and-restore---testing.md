@@ -260,3 +260,7 @@ pivotal
 
 root@ip-10-0-10-216:~# 
 ```
+
+### Restoring backup on a single node
+1. spin up a bare metal instance for fe (install chef-server) spin up 2 instances for backend (install chef-backend)
+2. 
