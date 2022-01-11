@@ -92,9 +92,9 @@ root@ip-10-0-4-86:~#
 
 ### Tried to connect to the other remaining node
 1. This is the leader node of the previous cluster.
-2. Tried the same steps, initial I had error due to wrong FE ip address and proceed further with below steps
-3. Tried again after correcting the error (Thank you Prajaktha!) and it was successful.
-3. Status at the end point
+2. Tried the same steps, initial I had error due to wrong leader ip address and proceed further with below steps.
+3. Tried again after doing the next step below and correcting the error (Thank you Prajaktha!) and it was successful.
+4. Status at the end point
 ```
 root@ip-10-0-1-226:~# 
 root@ip-10-0-1-226:~# chef-backend-ctl status
