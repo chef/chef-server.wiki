@@ -15,7 +15,7 @@
 1. Login to on of the follower
 2. Run this `chef-server-ctl backup`
 
-### Do the restore
+### Do the restore - testing on the same instance.
 
 1. Run this `chef-backend-ctl restore /var/opt/chef-backup/chef-backup-2022-01-07-11-52-19.tgz` but got the following error
 ```
