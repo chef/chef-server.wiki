@@ -1,33 +1,23 @@
-1. Restore on the follower
-1. Restore on the leader
-2. Remove one node from the cluster
-3. Remove 2 nodes from the cluster
-4. Creating the single node cluster manually
 
 # Steps taken to test backup and restore
-### create a umbrella for backup
+### Create a umbrella for backup
 
 `SCENARIO=chef-backend PLATFORM=ubuntu-18.04 INSTALL_VERSION=14.11.31 UPGRADE_VERSION=14.11.36 BACKEND_VERSION=2.2.0 ENABLE_IPV6=false ENABLE_ADDON_PUSH_JOBS=false ENABLE_GATHER_LOGS_TEST=false ENABLE_PEDANT_TEST=false ENABLE_PSQL_TEST=false ENABLE_SMOKE_TEST=false ENABLE_IPV6=false make apply`
 
-### add data
+### Add data
+1. Login to front end
+2. `chef-server-ctl user-create -f /tmp/admin.pem admin Admin User admin@example.com password; chef-server-ctl org-create -f /tmp/test-validator.pem test Test; chef-server-ctl org-user-add test admin;`
+3. `mkdir ~/.chef; cp /tmp/admin.pem ~/.chef/; vi ~/.chef/knife.rb`
+4. `export PATH=$PATH:/opt/opscode/embedded/bin; knife ssl fetch; knife node create FOO -d; knife node create Foo -d; knife node create foo -d; knife node create bar -d;`
+5. `chef-server-ctl user-list; chef-server-ctl org-list; knife node list;`
 
-`chef-server-ctl user-create -f /tmp/admin.pem admin Admin User admin@example.com password; chef-server-ctl org-create -f /tmp/test-validator.pem test Test; chef-server-ctl org-user-add test admin;`
+### Take a back up on the follower
+1. Login to on of the follower
+2. Run this `chef-server-ctl backup`
 
-`mkdir ~/.chef; cp /tmp/admin.pem ~/.chef/; vi ~/.chef/knife.rb`
+### Do the restore
 
-`export PATH=$PATH:/opt/opscode/embedded/bin; knife ssl fetch; knife node create FOO -d; knife node create Foo -d; knife node create foo -d; knife node create bar -d;`
-
-`chef-server-ctl user-list; chef-server-ctl org-list; knife node list;`
-
-### take a back up on the follower
-`chef-server-ctl backup`
-
-### do the restore
-
-`chef-backend-ctl restore /var/opt/chef-backup/chef-backup-2022-01-07-11-52-19.tgz `
-
-got the following error
-
+1. Run this `chef-backend-ctl restore /var/opt/chef-backup/chef-backup-2022-01-07-11-52-19.tgz` but got the following error
 ```
 Would you like to proceed? (y/n)
 y
@@ -49,8 +39,7 @@ Restore failed:
     Timed out waiting for cluster to be ready.
 root@ip-10-0-0-181:~# 
 ```
-
-### but the status was as follows
+2. The status after the restore was as follows
 ```
 root@ip-10-0-0-181:~# 
 root@ip-10-0-0-181:~# chef-backend-ctl cluster-status
@@ -73,13 +62,34 @@ root@ip-10-0-0-181:~#
 root@ip-10-0-0-181:~# 
 ```
 
-### tried cluster join from the other follower node
-
+### Tried cluster join from the other follower node
 1. need to copy the /etc/chef-backend/chef-backend-secrets.json of first node to /tmp/chef-backend-secrets.json of joining node
 2. `chef-backend-ctl cleanse`
-3. `chef-backend-ctl join-cluster --accept-license --yes --quiet 10.0.0.181 -p 10.0.12.52 -s /tmp/chef-backend-secrets.json`
+3. `chef-backend-ctl join-cluster --accept-license --yes --quiet 10.0.10.189 -p 10.0.4.86 -s /tmp/chef-backend-secrets.json`
+4. this was successful and the status was as follows
+```
+root@ip-10-0-4-86:~# 
+root@ip-10-0-4-86:~# chef-backend-ctl cluster-status
+Name            IP           GUID                              Role      PG        ES          Blocked      Eligible
+ip-10-0-4-86    10.0.4.86    8d7db929361e812c3e0964f17b90096a  follower  follower  not_master  not_blocked  true    
+ip-10-0-10-189  10.0.10.189  e62b212424b293375261e5d5ce0bf81e  leader    leader    master      not_blocked  true    
+root@ip-10-0-4-86:~# 
+root@ip-10-0-4-86:~# 
+root@ip-10-0-4-86:~# 
+root@ip-10-0-4-86:~# chef-backend-ctl status
+Service        Local Status         Time in State  Distributed Node Status                     
+leaderl        running (pid 13107)  0d 0h 0m 40s   leader: 1; waiting: 0; follower: 1; total: 2
+epmd           running (pid 13083)  0d 0h 0m 41s   status: local-only                          
+etcd           running (pid 12963)  0d 0h 1m 16s   health: green; healthy nodes: 2/2           
+postgresql     running (pid 13246)  0d 0h 0m 36s   leader: 1; offline: 0; syncing: 0; synced: 1
+elasticsearch  running (pid 13104)  0d 0h 0m 42s   state: green; nodes online: 2/2             
 
-### tried to connect to the remaining node
+System  Local Status                                          Distributed Node Status          
+disks   /var/log/chef-backend: OK; /var/opt/chef-backend: OK  health: green; healthy nodes: 2/2
+root@ip-10-0-4-86:~# 
+```
+
+### Tried to connect to the other remaining node
 1. This is the leader node of the previous cluster.
 2. Tried the same steps but got the following error.
 ```
@@ -146,30 +156,7 @@ root@ip-10-0-1-226:~#
 root@ip-10-0-1-226:~#
 ```
 
-### status from the leader of new cluster
-
-```
-root@ip-10-0-10-189:~# 
-root@ip-10-0-10-189:~# chef-backend-ctl status
-Service        Local Status         Time in State  Distributed Node Status                     
-leaderl        running (pid 10560)  0d 0h 37m 42s  leader: 1; waiting: 0; follower: 1; total: 2
-epmd           running (pid 10410)  0d 0h 37m 53s  status: local-only                          
-etcd           running (pid 10352)  0d 0h 37m 55s  health: green; healthy nodes: 2/2           
-postgresql     running (pid 10631)  0d 0h 37m 40s  leader: 1; offline: 0; syncing: 0; synced: 1
-elasticsearch  running (pid 10440)  0d 0h 37m 52s  state: green; nodes online: 2/2             
-
-System  Local Status                                          Distributed Node Status          
-disks   /var/log/chef-backend: OK; /var/opt/chef-backend: OK  health: green; healthy nodes: 2/2
-root@ip-10-0-10-189:~# 
-root@ip-10-0-10-189:~# 
-root@ip-10-0-10-189:~# chef-backend-ctl cluster-status
-Name            IP           GUID                              Role      PG        ES          Blocked      Eligible
-ip-10-0-10-189  10.0.10.189  e62b212424b293375261e5d5ce0bf81e  leader    leader    master      not_blocked  true    
-ip-10-0-4-86    10.0.4.86    8d7db929361e812c3e0964f17b90096a  follower  follower  not_master  not_blocked  true    
-root@ip-10-0-10-189:~# 
-```
-
-### status of the FE at this point
+### Status of the FE at this point
 ```
 root@ip-10-0-10-216:~# 
 root@ip-10-0-10-216:~# chef-server-ctl status
@@ -208,7 +195,7 @@ WARN: Server returned error 503 for https://127.0.0.1/users, retrying 2/5 in 8s
 root@ip-10-0-10-216:~# 
 ```
 
-### update the FE
+### Update the FE
 1. update the `chef_backend_members` in `/etc/opscode/chef-server.rb` by having only the working nodes of the new cluster
 2. `chef-server-ctl reconfigure`
 3. The status is as follows
@@ -241,20 +228,7 @@ ERROR: Failed to authenticate to https://127.0.0.1:443 as pivotal with key /tmp/
 Response:  Failed to authenticate as 'pivotal'. Ensure that your node_name and client key are correct.
 root@ip-10-0-10-216:~# 
 ```
- 
-
-### got the following error on the front end
-```
-root@ip-10-0-10-49:~# 
-root@ip-10-0-10-49:~# chef-server-ctl user-list; chef-server-ctl org-list;
-ERROR: Failed to authenticate to https://127.0.0.1:443 as pivotal with key /tmp/latovip20220107-18249-bmz2pc
-Response:  Failed to authenticate as 'pivotal'. Ensure that your node_name and client key are correct.
-ERROR: Failed to authenticate to https://127.0.0.1:443 as pivotal with key /tmp/latovip20220107-18253-1nllusz
-Response:  Failed to authenticate as 'pivotal'. Ensure that your node_name and client key are correct.
-root@ip-10-0-10-49:~# 
-root@ip-10-0-10-49:~# 
-```
-4. do cleanse and reconfigure `chef-server-ctl cleanse`, make sure you have the proper chef-server.rb and then`chef-server-ctl reconfigure`
+4. do cleanse and reconfigure - `chef-server-ctl cleanse`, make sure you have the proper chef-server.rb and then`chef-server-ctl reconfigure`
 5. the status is fine, but the data is missing
 ```
 root@ip-10-0-10-216:~# 
