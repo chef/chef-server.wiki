@@ -223,6 +223,31 @@ root@ip-10-0-10-216:~#
 ```
 6. Tried again after connecting the 3rd node. added the node ip in the chef-server-.rb and reconfigured. Status at this point is the same with missing data
 ```
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# chef-server-ctl status
+-------------------
+ Internal Services 
+-------------------
+run: bookshelf: (pid 19206) 29546s; run: log: (pid 18839) 29719s
+run: haproxy: (pid 3060) 429s; run: log: (pid 3694) 29747s
+run: nginx: (pid 3063) 429s; run: log: (pid 19068) 29557s
+run: oc_bifrost: (pid 19104) 29548s; run: log: (pid 18659) 29731s
+run: oc_id: (pid 19138) 29547s; run: log: (pid 18771) 29725s
+run: opscode-erchef: (pid 19214) 29546s; run: log: (pid 18838) 29719s
+run: redis_lb: (pid 3055) 430s; run: log: (pid 19249) 29545s
+-------------------
+ External Services 
+-------------------
+
+run: elasticsearch: connected OK to http://127.0.0.1:9200
+
+run: postgresql: connected OK to 127.0.0.1:5432
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# 
+root@ip-10-0-10-216:~# chef-server-ctl user-list; chef-server-ctl org-list; 
+pivotal
+
+root@ip-10-0-10-216:~# 
 
 ```
 
