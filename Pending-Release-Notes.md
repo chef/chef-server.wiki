@@ -1,9 +1,6 @@
-## New Features
--
-## Improvements
--
 ## Bug Fixes
 -
+
 ## Security
 
 ### Redis 5.0.14
@@ -28,3 +25,7 @@ PostgreSQL has been updated from 13.4 to 13.5 to resolve the following CVEs:
 
 - CVE-2021-23222
 - CVE-2021-23214
+
+### Elasticsearch 6.8.23
+
+Elasticsearch has been updated from 6.8.22 to 6.8.23 to resolve CVE-2021-44832 in the embedded log4j library.
