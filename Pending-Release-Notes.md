@@ -4,5 +4,27 @@
 -
 ## Bug Fixes
 -
-## Backward Incompatibilities
--
+## Security
+
+### Redis 5.0.14
+
+Redis has been updated from 5.0.7 to 5.0.14 to resolve the following CVEs:
+
+- CVE-2021-41099
+- CVE-2021-32762
+- CVE-2021-32687
+- CVE-2021-32675
+- CVE-2021-32672
+- CVE-2021-32628
+- CVE-2021-32627
+- CVE-2021-32626
+- CVE-2021-32761
+- CVE-2021-21309
+- CVE-2015-8080
+
+### PostgreSQL 13.5
+
+PostgreSQL has been updated from 13.4 to 13.5 to resolve the following CVEs:
+
+- CVE-2021-23222
+- CVE-2021-23214
