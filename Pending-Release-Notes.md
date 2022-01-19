@@ -1,5 +1,7 @@
 ## Bug Fixes
--
+
+- When cookbook caching is enabled and the Infra Server is under heavy load it will no longer return busy responses that result in Infra Client failures.
+- Cookbook caching now takes into account multiple organizations to prevent cache collisions.
 
 ## Security
 
