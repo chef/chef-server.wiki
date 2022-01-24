@@ -2,6 +2,8 @@
 
 - When cookbook caching is enabled and the Infra Server is under heavy load it will no longer return busy responses that result in Infra Client failures.
 - Cookbook caching now takes into account multiple organizations to prevent cache collisions.
+- Resolved a regression that prevented images from displaying correctly on the Identity (oc-id) page.
+- Resolved a regression that prevented updating a user profile on the Identity (oc-id) page.
 
 ## Security
 
