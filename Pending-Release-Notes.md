@@ -33,7 +33,3 @@ Updated PostgreSQL from 13.4 to 13.5 to resolve the following CVEs:
 ### Elasticsearch 6.8.23
 
 Updated Elasticsearch from 6.8.22 to 6.8.23 to resolve CVE-2021-44832 in the embedded log4j library.
-
-### OpenResty
-
-Updated OpenResty from 1.19.3.2 to 1.19.9.1 in Chef Infra Server Habitat packages to resolve CVE-2021-23017. This update was already applied to our standard system packages in Chef Infra Server 14.5.29.
