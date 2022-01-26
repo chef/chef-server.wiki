@@ -4,7 +4,7 @@
 - Cookbook caching now takes into account multiple organizations to prevent cache collisions.
 - Resolved a regression that prevented images from displaying correctly on the Identity (oc-id) page.
 - Resolved a regression that prevented updating a user profile on the Identity (oc-id) page.
-- When running knife ec backup with the purge option, if nodes and/or clients are deleted between backup runs the client and node objects and the associated ACLs are removed from the backup directory on the next run.
+- If nodes or clients are deleted between backup runs when running `knife ec backup` with the `--purge` option, the client and node objects and the associated ACLs are removed from the backup directory on the next run.
 
 ## Security
 
