@@ -10,7 +10,7 @@
 
 ### OpenJDK 11.0.14
 
-OpenJDK has been updated from 11.0.12 to 11.0.14 to resolve the following CVEs:
+OpenJDK has been updated from 11.0.13 to 11.0.14 to resolve the following CVEs:
 
 - CVE-2022-21248: Enhance cross VM serialization
 - CVE-2022-21283: Better String matching
