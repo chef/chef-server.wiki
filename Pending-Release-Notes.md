@@ -26,3 +26,7 @@ OpenJDK has been updated from 11.0.13 to 11.0.14 to resolve the following CVEs:
 - CVE-2022-21341: Improve serial forms for transport
 - CVE-2022-21360: Enhance BMP image support
 - CVE-2022-21365: Enhanced BMP processing
+
+### Ruby on Rails 6.1.4.6
+
+The Ruby on Rails framework used by Chef Manage has been updated to 6.1.4.6 to resolve CVE-2021-22904.
