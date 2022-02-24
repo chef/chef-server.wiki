@@ -41,4 +41,4 @@ OpenJDK has been updated from 11.0.13 to 11.0.14 to resolve the following CVEs:
 
 ### Ruby on Rails 6.1.4.6
 
-The Ruby on Rails framework used by oc-id has been updated to 6.1.4.6 to resolve CVE-2021-22904.
+The Ruby on Rails framework used by `oc-id` has been updated to 6.1.4.6 to resolve CVE-2021-22904.
