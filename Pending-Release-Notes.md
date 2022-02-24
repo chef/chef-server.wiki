@@ -6,6 +6,16 @@
 
 - Resolved an error running `chef-server-ctl user-create` with the `--prompt-for-password` flag.
 
+## Packaging
+
+### Sentry APM Removal
+
+Support for the Sentry application performance monitoring support in `oc-id` has been removed. Any configuration for Sentry will now be ignored during reconfigure.
+
+### Habitat Package Updates
+
+The Habitat packages of Chef Infra Server are now built against the latest core-plans update, updating many of the dependencies used by Infra Server.
+
 ## Security
 
 ### OpenJDK 11.0.14
