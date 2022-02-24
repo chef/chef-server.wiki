@@ -1,7 +1,9 @@
-## New Features
--
 ## Improvements
--
+
+### Support for Multiple DNS Names
+
+The nginx configuration for Chef Infra Server has been updated to support scenarios where the Infra Server has multiple DNS names that clients are configured to use. Thanks for this addition [@bdwyertech](https://github.com/bdwyertech)!
+
 ## Bug Fixes
 
 - Resolved an error running `chef-server-ctl user-create` with the `--prompt-for-password` flag.
