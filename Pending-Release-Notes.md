@@ -2,7 +2,7 @@
 
 ### Support for Multiple DNS Names
 
-The nginx configuration for Chef Infra Server has been updated to support scenarios where the Infra Server has multiple DNS names that clients are configured to use. Thanks for this addition [@bdwyertech](https://github.com/bdwyertech)!
+Updated the nginx configuration for Chef Infra Server to support scenarios where the Infra Server has multiple DNS names that clients are configured to use. Thanks for this addition [@bdwyertech](https://github.com/bdwyertech)!
 
 ## Bug Fixes
 
@@ -12,7 +12,7 @@ The nginx configuration for Chef Infra Server has been updated to support scenar
 
 ### Sentry APM Removal
 
-Support for the Sentry application performance monitoring support in `oc-id` has been removed. Any configuration for Sentry will now be ignored during reconfigure.
+Removed support for Sentry application performance monitoring in `oc-id`. Chef Infra Server will now ignore any configuration for Sentry during reconfigure.
 
 ### Habitat Package Updates
 
@@ -41,4 +41,4 @@ OpenJDK has been updated from 11.0.13 to 11.0.14 to resolve the following CVEs:
 
 ### Ruby on Rails 6.1.4.6
 
-The Ruby on Rails framework used by `oc-id` has been updated to 6.1.4.6 to resolve CVE-2021-22904.
+Updated the Ruby on Rails framework used by `oc-id` to 6.1.4.6 to resolve CVE-2021-22904.
