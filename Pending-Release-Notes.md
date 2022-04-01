@@ -1,18 +1,21 @@
 ## New Features
 
 ### External OpenSearch Support
-Chef Infra Server supports external OpenSearch for indexing. As of release 7.11 (in February 2021), Elastic changed the license of Elasticsearch products to the Elastic License v2 (ELv2) and SSPL.
+
+Chef Infra Server now supports external OpenSearch for indexing. As of Elasticsearch 7.11 (in February 2021), Elastic changed the license of Elasticsearch products to the Elastic License v2 (ELv2) and SSPL.
 
 ## Improvements
-- Introduced partial reindexing of the an organization `chef-server-ctl reindex-opc-piecewise`.Now we can reindex are node, role, environment, client, or DATABAG_NAME partially.
-- Added preflights for identifying Elasticsearch `read_only_allow_delete` configuration to solve the `knife search` issue after reindex.
+
+- Introduced partial reindexing of an organization using `chef-server-ctl reindex-opc-piecewise`. Now you can partially reindex a node, role, environment, client, or databag.
+
+- Added preflights to identify Elasticsearch's `read_only_allow_delete` setting in an index. This will fix problems where `knife search` does not return the expected results after a reindex.
 
 ## Security
 
 ### PostgreSQL
-Upgraded PostgreSQL to 13.6 version which improves indexing performance, pg_dump and pl/perl issues etc.
+
+Updated PostgreSQL from 13.5 to 13.6.
 
 ### Elasticsearch
-Resolved log4j vulnerable libraries present sometimes after upgrade by adding cleanup changes.
 
-
+Added additional cleanup steps to remove Log4j vulnerable libraries that may be present on some setups.
