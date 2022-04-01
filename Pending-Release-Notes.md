@@ -5,9 +5,8 @@ Chef Infra Server supports external OpenSearch for indexing.
 
 ## Improvements
 - Introduced partial reindexing of the an organization `chef-server-ctl reindex-opc-piecewise`.
+- Added preflights for identifying Elasticsearch `read_only_allow_delete` configuration to solve the `knife search` issue after reindex.
 
-## Bug Fixes
--
 ## Security
 
 ### PostgreSQL
