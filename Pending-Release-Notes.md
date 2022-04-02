@@ -45,7 +45,7 @@ Added additional cleanup steps to remove Log4j vulnerable libraries that may be 
 - CVE-2021-39293
 - CVE-2021-38297
 
-### Updated expact version to 2.4.7 to the following CVE's
+### Updated the expact version to 2.4.7 to the following CVE's
 
 - CVE-2022-25315
 - CVE-2022-25314
