@@ -8,7 +8,7 @@ Chef Infra Server now supports external OpenSearch for indexing.
 
 - Improved performance of `chef-server-ctl reindex-opc-piecewise`.
 
-- Fixed `knife search` inconsistency issue after reindex.This is due to the Elasticsearch configuration `read_only_allow_delete` setting not allowing to update the indices. Added preflights to identify Elasticsearch's `read_only_allow_delete` setting in an index.
+- Fixed an inconsistency issue with `knife search`. The inconsistency was due to the `read_only_allow_delete` setting in Elasticsearch, which would not update indices. Added preflights to identify Elasticsearch's `read_only_allow_delete` setting in an index.
 
 ## Security
 
@@ -20,7 +20,7 @@ Updated PostgreSQL from 13.5 to 13.6.
 
 Added additional cleanup steps to remove Log4j vulnerable libraries that may be present on some setups.
 
-### Updated the libxml2 version to 2.9.13 to resolve the following CVE's
+### Updated libxml2 to 2.9.13 to resolve the following CVE's:
 
 - CVE-2022-23308
 - CVE-2021-3541
@@ -32,7 +32,7 @@ Added additional cleanup steps to remove Log4j vulnerable libraries that may be 
 - CVE-2019-20388
 - CVE-2019-19956
 
-### updated the Go version to 1.18 to resolve the following CVE's
+### Updated Go to 1.18 to resolve the following CVE's:
 
 - CVE-2022-27191
 - CVE-2022-24921
@@ -45,7 +45,7 @@ Added additional cleanup steps to remove Log4j vulnerable libraries that may be 
 - CVE-2021-39293
 - CVE-2021-38297
 
-### Updated the expact version to 2.4.7 to the following CVE's
+### Updated Expat to 2.4.7 to resolve the following CVE's:
 
 - CVE-2022-25315
 - CVE-2022-25314
