@@ -1,3 +1,3 @@
 
 ## Bug Fixes
-- Fixed chef-server-ctl password upgrade issue.
+- Fixed chef-server-ctl password update issue.
