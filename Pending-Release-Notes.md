@@ -1,3 +1,8 @@
-
+## New Features
+-
+## Improvements
+-
 ## Bug Fixes
-- Fixed chef-server-ctl password update issue.
+-
+## Backward Incompatibilities
+-
