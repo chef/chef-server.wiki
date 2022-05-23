@@ -7,7 +7,7 @@
 ## Security
 
 ### Open-jre
-- Upgrade the Open-jre to 1.11.0_15.
+- Upgraded the Open-jre to 1.11.0_15.
 
 ### Redis
-- Upgrade the Redis to 6.2.7 from 5.0.14.
+- Upgraded the Redis to 6.2.7 from 5.0.14.
