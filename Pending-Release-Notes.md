@@ -1,13 +1,8 @@
-## Improvements
-- Added Verify pipeline to the Chef Open Srouce Organization.Community can see the test results for their Pull Request's.
-- Fixed LDAP issues in development environment.
-
-
-
 ## Security
 
-### Open-jre
-Upgraded the Open-jre to 1.11.0_15.
+### OpenJDK JRE
+
+Upgraded OpenJDK JRE from 11.0.14.1+1 to 11.0.15+10 to resolve the following CVEs:
 
 - CVE-2022-21426
 - CVE-2022-21434
@@ -17,7 +12,8 @@ Upgraded the Open-jre to 1.11.0_15.
 - CVE-2022-21496
 
 ### Redis
-Upgraded the Redis to 6.2.7 from 5.0.14.
+
+Upgraded Redis to 6.2.7 from 5.0.14 to resolve the following CVEs:
 
 - CVE-2021-32761
 - CVE-2021-32625
