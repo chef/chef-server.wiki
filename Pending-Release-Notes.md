@@ -1,7 +1,6 @@
-## Improvements
+## Bug Fixes
 
-- Added Verify pipeline to the Chef Open Srouce Organization.Community can see the test results for their Pull Request's.
-- Fixed LDAP issues in development environment.
+- Resolved Bifrost database growing issue with every sync due to a bug in the sandbox API. Updated`chef-server-ctl cleanup-bifrost` accordingly. 
 
 ## Security
 
