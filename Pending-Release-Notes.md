@@ -1,6 +1,6 @@
 ## Bug Fixes
 
-- Resolved Bifrost database growing issue with every sync due to a bug in the sandbox API. Updated `chef-server-ctl cleanup-bifrost` accordingly. 
+- Resolved Bifrost database growing issue. Going forward there will be no orphaned `authz_id` created for the sandbox. For the existing orphaned `authz_id` created due to this bug, `chef-server-ctl cleanup-bifrost` has updated accordingly. The functionality of `chef-server-ctl cleanup-bifrost` has been extended to clean up object's `authz_id` along with the actor's `authz_id`
 
 ## Security
 
