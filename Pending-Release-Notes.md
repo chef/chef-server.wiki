@@ -1,3 +1,8 @@
+## Improvements
+
+- Added Verify pipeline to the Chef Open Srouce Organization.Community can see the test results for their Pull Request's.
+- Fixed LDAP issues in development environment.
+
 ## Security
 
 ### OpenJDK JRE
