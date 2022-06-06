@@ -1,6 +1,6 @@
 ## Bug Fixes
 
-- Resolved Bifrost database growing issue with every sync due to a bug in the sandbox API. Updated`chef-server-ctl cleanup-bifrost` accordingly. 
+- Resolved Bifrost database growing issue with every sync due to a bug in the sandbox API. Updated `chef-server-ctl cleanup-bifrost` accordingly. 
 
 ## Security
 
