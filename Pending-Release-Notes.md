@@ -1,6 +1,6 @@
 ## Bug Fixes
 
-- Resolved Bifrost database growing issue. The `chef-server-ctl cleanup-bifrost` script cleaned up the `authz_id`'s for the users. As a part of the creation process, `authz_id`'s are also created to the sandbox associated with the creation of the user. Going forward the `chef-server-ctl cleanup-bifrost` script will clean up the orphaned `authz_id` created for the sandbox along with those for the users. The script can be evoked with `chef-server-ctl cleanup-bifrost`. For more information please refer to the [documentation](https://docs.chef.io/server/ctl_chef_server/#cleanup-bifrost).
+- Fixed an [issue](https://github.com/chef/chef-server/pull/3275) where `chef-server-ctl cleanup-bifrost` was not cleaning up some unused data in the bifrost database, which could lead bifrost to grow excessively large. `chef-server-ctl cleanup-bifrost` now correctly cleans up this unused data. For more information, please refer to the [documentation](https://docs.chef.io/server/ctl_chef_server/#cleanup-bifrost).
 
 ## Security
 
