@@ -1,6 +1,10 @@
 ## New Features
-- The search engine used for Chef Infra Server has been migrated to Opensearch from Elasticsearch. Opensearch has OpenDistro security plugin enabled, which gives authentication which was missing in the Elasticsearch. Elasticsearch has changed their licensing from Apache License to the Elastic License v2, this also became one of the reason to move to Opensearch.
+
+
+- We switched the search engine used by Chef Infra Server from Elasticsearch to OpenSearch. We switched to OpenSearch because it includes the Open Distro security plug-in, which provides authentication and is missing from Elasticsearch, and because Elasticsearch changed its license from the Apache License to the Elastic License v2.
 
 ## Security
-**Python**
-- Python has been upgraded from 3.10.4 to 3.10.5
+
+### Python 3.10.5
+
+- Upgraded Python from 3.10.4 to 3.10.5.
