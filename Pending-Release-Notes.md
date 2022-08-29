@@ -1,5 +1,5 @@
 ## New Features
-- Erlang upgraded to 24.2 and all the dependent repository to improve the performance.
+- Erlang upgraded to 24.3.2 and all the dependent repository. The BeamAsm JIT-compiler has been added and will give a significant performance boost for many applications.
 
 ## Improvements
 - Sending ssl options to ibrowse in re-indexing script. This improvement is required for ssl enabled nginx in automate.
