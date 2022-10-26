@@ -1,7 +1,7 @@
 ## New Features
-- Chef Infra Server now uses AWS SigV4 when connected to S3. SigV4 is the process to add authentication information to AWS API requests sent by HTTP.
-- Chef Infra Server can now use virtual hosted URLs when connected to S3.
-- Added new optional setting `s3_path_or_vhost` for specifying URL style when connected to S3.
+- Chef Infra Server now uses AWS SigV4 when connecting to S3. SigV4 is the process to add authentication information to AWS API requests sent by HTTP.
+- Chef Infra Server can now use virtual hosted URLs when connecting to S3.
+- Added new optional setting `s3_path_or_vhost` for specifying URL style when connecting to S3.
 ## Improvements
 - Updated gather logs to include Chef Infra Server upgrade version history into `chef-version-history.txt`
 ## Bug Fixes
