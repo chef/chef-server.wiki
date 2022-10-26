@@ -1,5 +1,5 @@
 ## New Features
-- Chef Infra server now supports AWS SigV4.SigV4 is the process to add authentication information to AWS API requests sent by HTTP.
+- Chef Infra server now supports AWS SigV4. The SigV4 is a process to add authentication information to AWS API requests sent by HTTP.
 ## Improvements
 - Updated gather logs to include Chef Infra server upgrade version history into `chef-version-history.txt`
 ## Bug Fixes
