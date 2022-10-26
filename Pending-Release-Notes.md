@@ -10,3 +10,4 @@
 ## Security
 ### OpenSearch
 - CVE-2022-22971: Spring Framework DoS with STOMP over WebSocket
+- Open JRE 11.0.17 (need to include the CVE's fixed)
