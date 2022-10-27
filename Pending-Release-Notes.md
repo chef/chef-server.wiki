@@ -9,5 +9,11 @@
 - Fixed an issue with `/usr/bin/knife tidy server clean --backup-path /tmp/reports --yes` which was removing needed cookbook versions.
 ## Security
 ### OpenSearch
-- CVE-2022-22971: Spring Framework DoS with STOMP over WebSocket
-- Open JRE 11.0.17 (need to include the CVE's fixed)
+- CVE-2022-22971: Spring Framework DoS with STOMP over WebSocket.
+### OpenJDK
+- CVE-2022-21619: Improper handling of long NTLM client hostnames.
+- CVE-2022-21626: Excessive memory allocation in X.509 certificate parsing.
+- CVE-2022-21624: Insufficient randomization of JNDI DNS port numbers.
+- CVE-2022-21628: HttpServer no connection count limit.
+- CVE-2022-39399: Missing SNI caching in HTTP/2.
+- CVE-2022-21618: Improper MultiByte conversion can lead to buffer overflow.
