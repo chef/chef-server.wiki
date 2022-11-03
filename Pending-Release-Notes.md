@@ -1,7 +1,8 @@
 ## New Features
 - Chef Infra Server uses AWS Sig_V4 when connecting to S3. Sig_V4 is the authorization header for AWS API requests sent by HTTP.
-- Chef Infra Server can now use virtual hosted URLs or path style URL's when connecting to S3. Note: Chef Infra Server will continue to work only with path style URL's when connecting to bookshelf
-  Add new optional setting `s3_path_or_vhost` to `/etc/opscode/chef-server.rb` for specifying the URL style to be used when connecting to S3.
+- Chef Infra Server can now use virtual hosted URLs or path style URL's when connecting to S3. Note: Chef Infra Server will continue to work only with path style URL's when connecting to bookshelf.
+
+  - Add new optional setting `s3_path_or_vhost` to `/etc/opscode/chef-server.rb` for specifying the URL style to be used when connecting to S3.
 - Chef Infra Server now supports `ubuntu-22.04` platform.
 ## Improvements
 - Updated gather logs to include Chef Infra Server upgrade version history into `chef-version-history.txt`
