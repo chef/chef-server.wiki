@@ -8,7 +8,7 @@
 - Updated gather logs to include Chef Infra Server upgrade version history into `chef-version-history.txt`
 ## Bug Fixes
 - Fixed a bug with `knife user create` allowing the creation of users with the same email address but with varying capitalization, In which this.user@organization.com and This.User@organization.com can both be separate users even though in reality we know this would be the same mailbox and person. Now Chef Infra server validating the email address as same If it has varying capitalization.
-- Fixed an issue with `/usr/bin/knife tidy server clean --backup-path /tmp/reports --yes` which was removing needed cookbook versions.After this fix, `knife tidy` doesn’t remove required/used cookbook versions.
+- Fixed an issue with `/usr/bin/knife tidy server clean --backup-path /tmp/reports --yes` which was removing needed cookbook versions.After this fix, `knife tidy server clean --backup-path /tmp/reports --yes` doesn’t remove required/used cookbook versions.
 ## Security
 ### OpenSearch
 - CVE-2022-22971: Spring Framework DoS with STOMP over WebSocket.
