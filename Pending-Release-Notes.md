@@ -20,5 +20,5 @@
 * CVE-2022-45061: An unnecessary quadratic algorithm exists in one path when processing some inputs to the IDNA (RFC 3490) decoder.
 * CVE-2022-42919: Allows local privilege escalation in a non-default configuration.
 * CVE-2022-37454: An integer overflow and resultant buffer overflow that allows attackers to execute arbitrary code.
-### Expact
+### Expat
 * CVE-2022-43680
