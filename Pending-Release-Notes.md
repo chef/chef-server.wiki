@@ -1,6 +1,3 @@
-## Improvements
-- Updated Chef Infra Erlang rebar3 build tool from 3.6.2 to 3.20.0 for better packaging and deployments of Erlang Applications.
-
 ## Packaging
 ### Habitat Package Updates 
 - The Habitat packages of Chef Infra Server are now built against the Erlang 24 version.
@@ -10,6 +7,7 @@
 - Now `chef-server-ctl reindex` reads `nginx[ssl_port]` from the configuration which fixes an issue when the `nginx[ssl_port]` is not set to default port(443).
 
 ## Updated Components
+* rebar3 (3.6.2 -> 3.20.0)
 * liblzma (5.2.6 -> 5.2.7)
 * python (3.10.5 -> 3.11.0)
 * bash (5.1.16 -> 5.2.9)
