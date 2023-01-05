@@ -3,8 +3,8 @@
 - The Habitat packages of Chef Infra Server are now built against the Erlang 24 version.
 
 ## Bug Fixes
-- Fixed an issue with Automate where `s3_url_type` configuration defaults to `path` if not set.
-- Now `chef-server-ctl reindex` reads `nginx[ssl_port]` from the configuration which fixes an issue when the `nginx[ssl_port]` is not set to default port(443).
+- Fixed an issue with Automate by setting `s3_url_type` configuration to `path`. Customer should be able to upload the cookbooks that was broken in version chef-server 15.3.2.
+- Fixed an issue with `chef-server-ctl reindex` by reading `nginx[ssl_port]` from the configuration which fixes an issue when the `nginx[ssl_port]` is not set to default port(443).
 
 ## Updated Components
 * rebar3 (3.6.2 -> 3.20.0)
