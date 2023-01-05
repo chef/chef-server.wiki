@@ -6,7 +6,7 @@
 - The Habitat packages of Chef Infra Server are now built against the Erlang 24 version.
 
 ## Bug Fixes
-- Fixed an issue with Automate where `s3_url_type` configuration defaults to `path` if not setup.
+- Fixed an issue with Automate where `s3_url_type` configuration defaults to `path` if not set.
 
 ## Updated Components
 * liblzma (5.2.6 -> 5.2.7)
