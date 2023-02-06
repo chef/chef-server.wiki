@@ -1,8 +1,7 @@
-## New Features
--
-## Improvements
--
 ## Bug Fixes
--
-## Backward Incompatibilities
--
+- Fixed an issue with tiered setup where the frontend nodes are also bootstraping the opensearch. Updated the cookbooks to not to bootstrap opensearch in frontend nodes.
+
+## Updated Components
+* opensearch (1.3.6 -> 1.3.7)
+
+## Security
