@@ -1,5 +1,5 @@
 ## Improvements
-- Normalized host header value to lowercase for signature calculations.  Some server configurations (e.g. uppercase letters in FQDNs) could cause erroneous signature calculations and subsequent verification failures.
+- Fixed cookbook uploads failing due to mismatched signature issue. Normalized host header value to lowercase for signature calculations.  Some server configurations (e.g. uppercase letters in FQDNs) could cause erroneous signature calculations and subsequent verification failures.
 ## Updated Components
 - Meck
 - MochiWeb
