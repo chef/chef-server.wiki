@@ -1,14 +1,9 @@
 ## New Features
 - Chef Infra Server is now also packaged for el-9 environment
 
-## Improvements
--
+## Packaging
 
-## Bug Fixes
-- 
-
-## Backward Incompatibilities
--
+**RHEL 9 Build**
 
 ## Security
 - CVE-2023-28864
@@ -23,8 +18,3 @@
 - CVE-2023-21949
 - CVE-2023-21950
 - CVE-2023-21951
-
-## Packaging
-
-**RHEL 9 Build**
-
