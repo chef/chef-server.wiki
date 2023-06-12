@@ -3,7 +3,7 @@
 
 ## Packaging
 
-**RHEL 9 Build**
+**Support for a new platform was added: el-9**
 
 ## Security
 - CVE-2023-28864
