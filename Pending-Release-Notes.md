@@ -3,10 +3,11 @@
 
 ## Packaging
 
-**Support for a new platform was added: el-9**
+- Support for a new platform was added: el-9
 
 ## Security
-- CVE-2023-28864
+
+Updated OpenJRE to 11.0.19+7 to resolve the following CVE's:
 - CVE-2023-21930
 - CVE-2023-21937
 - CVE-2023-21938
@@ -18,3 +19,6 @@
 - CVE-2023-21949
 - CVE-2023-21950
 - CVE-2023-21951
+
+Other CVE's fixed:
+- CVE-2023-28864
