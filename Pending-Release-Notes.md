@@ -2,7 +2,9 @@
 ## Security
 Updated OpenJRE to 11.0.20+8 to resolve the following CVE’s:
 CVE-2023-21830
+
 CVE-2023-25193
+
 CVE-2023-22006
 CVE-2023-22036
 CVE-2023-22041
