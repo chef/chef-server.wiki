@@ -23,4 +23,5 @@ Updated loofah to 2.19.1 to resolve the following CVE's:
 Other CVE’s fixed:
 
 * CVE-2023-27530
+* CVE-2022-21831
 
