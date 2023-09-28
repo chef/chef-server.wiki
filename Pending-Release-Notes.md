@@ -1,6 +1,13 @@
 
 ## Security Improvements
 
+### OCID
+Updated DoorKeeper package to resolve:
+* CVE-2020-10187
+
+**Update of Infra Server will require to refresh the logins for Supermarket. Refer [the Release specific Supermarket document](https://docs.chef.io/supermarket/supermarket_upgrade/#release-specific-upgrade-chef-infra-server-158x) to know all about it.**
+
+
 ### OpenJRE
 Updated OpenJRE to 11.0.20+8 to resolve the following CVE’s:
 
