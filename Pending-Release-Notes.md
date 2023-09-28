@@ -1,7 +1,7 @@
 
 ## Security Improvements
 
-#OpenJRE
+### OpenJRE
 Updated OpenJRE to 11.0.20+8 to resolve the following CVE’s:
 
 * CVE-2023-21830
@@ -16,7 +16,7 @@ Updated OpenJRE to 11.0.20+8 to resolve the following CVE’s:
 * CVE-2023-22051
 * CVE-2022-45688
 
-#loofah
+### loofah
 
 Updated loofah to 2.19.1 to resolve the following CVE's:
 
@@ -24,7 +24,7 @@ Updated loofah to 2.19.1 to resolve the following CVE's:
 * CVE-2022-23514
 * CVE-2022-23516
 
-Other CVE’s fixed:
+### Other CVE’s fixed
 
 * CVE-2023-27530
 * CVE-2022-21831
