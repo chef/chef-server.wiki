@@ -31,11 +31,11 @@ Updated loofah to 2.19.1 to resolve the following CVE's:
 * CVE-2022-23514
 * CVE-2022-23516
 
-### Rack
-
+### Rack  
 Update Rack to 2.2.6.4 to resolve the following CVE's:
 * CVE-2023-27530
 
+### ActiveStorage  
 Update ActiveStorage to 6.1.4.7 to resolve the following CVE's:
 * CVE-2022-21831
 
