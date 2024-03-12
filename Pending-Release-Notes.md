@@ -1,4 +1,3 @@
-## New Features
 ## Updated Components
 Added support for OneTrust 
 
