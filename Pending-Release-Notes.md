@@ -1,5 +1,7 @@
 ## Updated Components
-Added support for OneTrust 
+Added support for setting a OneTrust ID in Chef Infra Server. ([#3771](https://github.com/chef/chef-server/pull/3771))
+
+
 
 ## Packing Updates
 We now produce packages for Chef Infra Server Rocky linux 9 and Amazon Linux - 2023.
