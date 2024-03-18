@@ -15,4 +15,7 @@ Updated OpenSearch to 1.3.14 to fix the following CVEs:
 - CVE-2023-23933
 - CVE-2023-23613
 - CVE-2023-23612
+- CVE-2023-31141
+- CVE-2023-20860
+- CVE-2023-20861
 
