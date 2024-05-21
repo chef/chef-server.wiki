@@ -1,17 +1,17 @@
-## New Features
--
-## Improvements
-- Upgraded postgres to 13.14 to fix
- CVE-2023-2454
- CVE-2023-39417
-- Bump omnibus-software from b48e542 to e4e5868
-- Bump activesupport from 7.0.8 to 7.1.3.2
-- Bump mixlib-install from 3.12.28 to 3.12.30 
-- Upgrade openresty to 1.25.3.1
- There are few CVS but none of them are relevant to chef server.
- https://chefio.atlassian.net/browse/CHEF-9580
+## Security Improvements
+### Postgres
+Upgraded postgres to 13.14 to to resolve the following CVEs:
+*  CVE-2023-2454
+*  CVE-2023-39417
+### openJRE
+Upgraded open JRE to 11.0.21+9 to to resolve the following CVEs:
+*  CVE-2023-22081
+### Openresty
+Upgrade openresty to 1.25.3.1 to to resolve the following CVEs:
+* CVE-2022-41741
+* CVE-2022-41742
 
-## Bug Fixes
--
-## Backward Incompatibilities
--
+## TPA versions
+* Postgres 13.14
+* openJRE 11.0.21+9
+* openresty 1.25.3.1
