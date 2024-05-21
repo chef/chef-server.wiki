@@ -11,7 +11,8 @@ Upgrade openresty to 1.25.3.1 to to resolve the following CVEs:
 * CVE-2022-41741
 * CVE-2022-41742
 
-## TPA versions
+## Service versions
+This release uses:
 * Postgres 13.14
 * openJRE 11.0.21+9
 * openresty 1.25.3.1
