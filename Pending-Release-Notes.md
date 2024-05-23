@@ -3,6 +3,8 @@
 Upgraded postgres to 13.14 to to resolve the following CVEs:
 *  CVE-2023-2454
 *  CVE-2023-39417
+*  CVE-2023-5868
+*  CVE-2023-5869
 ### openJRE
 Upgraded open JRE to 11.0.21+9 to to resolve the following CVEs:
 *  CVE-2023-22081
