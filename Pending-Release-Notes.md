@@ -22,7 +22,7 @@ Updated openssl to 1.0.2zi to resolve following CVEs.
 * CVE-2023-3817
 
 ## nodeJS
-Updated node.js to 14.23.3 to resolve following CVEs.
+Updated node.js to 14.21.3 to resolve following CVEs.
 * CVE-2023-23918
 * CVE-2023-23919
 * CVE-2023-23920
