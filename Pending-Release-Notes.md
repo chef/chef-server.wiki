@@ -21,10 +21,6 @@ Updated openssl to 1.0.2zi to resolve following CVEs.
 * CVE-2023-3446
 * CVE-2023-3817
 
-## rack
-Updated rack to 2.2.6.3 to resolve following CVEs.
-* CVE-2023-27530
-
 ## nodeJS
 Updated node.js to 14.23.3 to resolve following CVEs.
 * CVE-2023-23918
@@ -40,6 +36,10 @@ Radies migrated to keyDB to resolve following CVEs.
 * CVE-2023-41053
 * CVE-2022-24834
 * CVE-2023-36824
+
+## rack
+Updated rack to 2.2.6.3 to resolve following CVEs.
+* CVE-2023-27530
 
 ## RDocs
 Updated RDocs to 6.3.4.1 to resolve following CVEs.
