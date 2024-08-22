@@ -1,6 +1,6 @@
 ## Platform Support
 Infra Server will no longer support these platforms from this release onwards:
-* Red Hat Enterprise Linux/CentOS - 7.x
+* Red Hat Enterprise Linux/CentOS - 7.x and derived platforms
 
 ## License Usage  
 Aggregated, anonymised usage data will be collected to understand the adoption curve, supported operating systems, version of software and deployment patterns. Care has been taken to ensure that data is being collected protecting the end user while still providing meaningful insights on usage. Details about data being collected is mentioned [here](https://github.com/chef/chef-server?tab=readme-ov-file#license-usage).
