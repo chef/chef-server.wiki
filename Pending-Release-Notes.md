@@ -1,6 +1,5 @@
 ## Platform Support
 Infra Server will no longer support these platforms from this release onwards:
-* Amazon Linux - 2.x
 * Red Hat Enterprise Linux/CentOS - 7.x
 
 ## License Usage  
