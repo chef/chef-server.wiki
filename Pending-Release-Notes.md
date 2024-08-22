@@ -1,6 +1,5 @@
 ## OpenJRE
 Updated OpenJRE to 11.0.22+7 to resolve the following CVEs.
-CVE-2023-22081
 CVE-2024-20918
 CVE-2024-20921
 CVE-2024-20919
@@ -25,9 +24,6 @@ CVE-2023-3817
 ## rack
 Updated rack to 2.2.6.3 to resolve following CVEs.
 CVE-2023-27530
-CVE-2022-44570
-CVE-2024-26143
-CVE-2024-25062
 
 ## nodeJS
 Updated node.js to 14.23.3 to resolve following CVEs.
@@ -36,6 +32,14 @@ CVE-2023-23919
 CVE-2023-23920
 CVE-2023-23936
 CVE-2023-24807
+
+## keyDB
+Radies migrated to keyDB to resolve following CVEs.
+CVE-2023-41056
+CVE-2023-45145
+CVE-2023-41053
+CVE-2022-24834
+CVE-2023-36824
 
 ## RDocs
 Updated RDocs to 6.3.4.1 to resolve following CVEs.
