@@ -1,3 +1,19 @@
+## License Usage
+From this version, the Chef Server will collect license usage data from the backend.  
+This change does not need any manual intervention and will be handled by the product.  
+Please read more information [here](https://github.com/chef/chef-server?tab=readme-ov-file#license-usage)
+
+
+## Redis migration
+Redis is replaced by KeyDB which will resolve the following CVEs:
+* CVE-2023-41056
+* CVE-2023-45145
+* CVE-2023-41053
+* CVE-2022-24834
+* CVE-2023-36824
+This change will not require any configuration change and the service name has been kept unchanged too.
+Read more about KeyDB [here](https://docs.keydb.dev/).
+
 ## OpenJRE
 Updated OpenJRE to 11.0.22+7 to resolve the following CVEs.
 * CVE-2024-20918
@@ -28,14 +44,6 @@ Updated node.js to 14.21.3 to resolve following CVEs.
 * CVE-2023-23920
 * CVE-2023-23936
 * CVE-2023-24807
-
-## keyDB
-Radies migrated to keyDB to resolve following CVEs.
-* CVE-2023-41056
-* CVE-2023-45145
-* CVE-2023-41053
-* CVE-2022-24834
-* CVE-2023-36824
 
 ## rack
 Updated rack to 2.2.6.3 to resolve following CVEs.
