@@ -1,3 +1,8 @@
+## Platform Support
+Infra Server will no longer support these platforms from this release onwards:
+* Amazon Linux - 2.x
+* Red Hat Enterprise Linux/CentOS - 7.x
+
 ## License Usage
 From this version, the Chef Server will collect license usage data from the backend.  
 This change does not need any manual intervention and will be handled by the product.  
