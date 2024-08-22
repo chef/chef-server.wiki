@@ -10,7 +10,7 @@ Redis is replaced by KeyDB which will resolve the following CVEs:
 * CVE-2023-45145
 * CVE-2023-41053
 * CVE-2022-24834
-* CVE-2023-36824
+* CVE-2023-36824  
 This change will not require any configuration change and the service name has been kept unchanged too.
 Read more about KeyDB [here](https://docs.keydb.dev/).
 
