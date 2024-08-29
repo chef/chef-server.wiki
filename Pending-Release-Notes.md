@@ -9,7 +9,7 @@ Chef Infra Server is no longer supported on the following platforms:
 
 We now collect aggregated and anonymized usage data to understand the Chef Infra Server adoption curve, operating systems that Infra Server runs on, deployed versions of Infra Server, and deployment patterns.
 We have ensured that the collected data protects the end user while providing meaningful usage insights.
-For more information, see the [Chef Infra Server telemetry documentation](https://docs.chef.io/server/telemetry/).
+For more information, see the [Chef Infra Server License Usage documentation](https://docs.chef.io/server/telemetry/).
 
 ## Dependency updates
 
