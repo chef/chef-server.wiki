@@ -1,5 +1,5 @@
-## Bug Fixes
--
+## Improvements
+- Issue with 10,000 nodes cap in knife search is resolved.
 
 ## Dependency updates
 
