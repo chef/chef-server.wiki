@@ -1,5 +1,7 @@
 ## Improvements
-- Issue with 10,000 nodes cap in knife search is resolved.
+- Issue with 10000 nodes cap in knife search is resolved.
+> Added config "**track_total_hits**" which will allow the user to fetch more than 10,000 records via ```knife search``` . This config supports ```knife tidy server report``` where nodes are more than 10000.
+
 
 ## Dependency updates
 
