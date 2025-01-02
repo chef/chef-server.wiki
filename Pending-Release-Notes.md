@@ -16,3 +16,6 @@ Updated opensearch to 1.3.20 to resolve the following CVEs:
 * CVE-2024-22243
 * CVE-2024-38808
 * CVE-2024-38809
+
+### Chef-client
+Updated chef-client to 18.6.1.
