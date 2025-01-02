@@ -1,8 +1,18 @@
-## New Features
--
-## Improvements
--
 ## Bug Fixes
 -
-## Backward Incompatibilities
--
+
+## Dependency updates
+
+### Ruby
+Updated Ruby to 1.3.6 to resolve the following CVEs:
+* CVE-2024-27280
+
+### PostgreSQL
+Updated PostgreSQL to 13.18 resolve the following CVEs:
+* CVE-2024-7348
+
+### Opensearch
+Updated opensearch to 1.3.20 to resolve the following CVEs:
+* CVE-2024-22243
+* CVE-2024-38808
+* CVE-2024-38809
