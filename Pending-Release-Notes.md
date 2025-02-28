@@ -4,11 +4,10 @@
 
   - CVE-2024-49761
 
-- Updated PostgreSQL to 13.18 to resolve the following CVE:
+## Service versions
+This release uses:
 
-  - CVE-2024-7348
-
-- Updated OpenSearch to 1.3.20 to resolve the following CVEs:
-  - CVE-2024-22243 
-  - CVE-2024-38808
-  - CVE-2024-38809
+- PostgreSQL 13.18
+- OpenSearch 1.3.20
+- OpenJRE 11.0.21+9
+- OpenResty 1.25.3.1
