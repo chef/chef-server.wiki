@@ -8,7 +8,6 @@ Updated the following packages to ensure they are as up-to-date as possible:
 * Ruby gems
      > Chef  
      > Knife  
-     > knife opc  
      > knife tidy  
 * OpenSSL
 * PostgreSQL and libraries to support the same
