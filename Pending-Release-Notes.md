@@ -11,7 +11,7 @@ Updated the following packages to ensure they are as up-to-date as possible:
      > knife opc  
      > knife tidy  
 * OpenSSL
-* PostGreSQL and libraries to support the same
+* PostgreSQL and libraries to support the same
 * HAProxy
 
 ## Service versions
