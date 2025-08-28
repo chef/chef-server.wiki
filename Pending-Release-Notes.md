@@ -1,5 +1,5 @@
 ## Improvements
-Updated the following packages to ensure we are moving towards our commitment to keep the packages as latest as possible
+Updated the following packages to ensure they are as up-to-date as possible:
 
 * OpenSearch
 * OpenJDK
@@ -12,7 +12,7 @@ Updated the following packages to ensure we are moving towards our commitment to
      > knife tidy  
 * OpenSSL
 * PostGreSQL and libraries to support the same
-* haproxy
+* HAProxy
 
 ## Service versions
 This release uses:  
