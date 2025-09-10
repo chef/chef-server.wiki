@@ -1,14 +1,10 @@
-## New Features
--
-## Improvements
--
 ## Bug Fixes
-- Fixes to validate and allow certificates with extension when Chef Server services connect to external Databases.
 
-## Backward Incompatibilities
--
+- Chef Infra Server now allows and properly validates extended validation certificates when it connects to external databases.
 
-## Service versions  
+
+## Service versions
+
 This release uses:  
 
 - PostgreSQL 13.21  
