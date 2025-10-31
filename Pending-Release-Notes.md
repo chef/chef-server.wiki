@@ -7,9 +7,9 @@ Updated the following packages to ensure they are as up-to-date as possible:
 
 ## Security
 * Updated PostgreSQL to 13.22 to resolve the following CVE:
-  * CVE-2025-8714 CVE-2025-8715 CVE-2025-8713
-
-
+> CVE-2025-8714  
+> CVE-2025-8715  
+> CVE-2025-8713  
 
 ## Service versions
 This release uses:
