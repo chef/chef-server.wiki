@@ -29,8 +29,6 @@ Updated the following packages to ensure they are as up-to-date as possible:
 > CVE-2025-50059  
 > CVE-2025-50106  
 
-* Updated PostgreSQL to 13.22 to resolve the following CVE:
-
 ## Service versions
 This release uses:
 
