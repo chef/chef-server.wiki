@@ -1,5 +1,3 @@
-## Improvements
-
 ## Security
 - Updated OpenSearch to Tuxcare OpenSearch 1.3.20.tuxcare.1.0.2 to address the following CVEs:
    - CVE-2025-25193  
