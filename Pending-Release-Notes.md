@@ -1,9 +1,9 @@
 ## Improvements
-- Updated the following gems to ensure they are as up-to-date as possible:
-   - chef
-   - http-accept
-   - uri
-   - activesupport
+Updated the following gems to ensure they are as up-to-date as possible:
+- chef
+- http-accept
+- uri
+- activesupport
 
 ## Security
 - Updated OpenSearch to Tuxcare OpenSearch 1.3.20.tuxcare.1.0.2 to address the following CVEs:
