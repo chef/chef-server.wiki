@@ -1,11 +1,8 @@
 ## Improvements
-Updated the following gems to ensure they are as up-to-date as possible:
-- chef
-- http-accept
-- uri
-- activesupport
+- Chef Server supports running in FIPS mode on the Amazon Linux 2 platform.   
 
 ## Security
+- Updated Chef gem to 18.8.46  
 - Updated OpenSearch to Tuxcare OpenSearch 1.3.20.tuxcare.1.0.2 to address the following CVEs:
    - CVE-2025-25193  
    - CVE-2024-47554  
