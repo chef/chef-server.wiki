@@ -1,9 +1,9 @@
-## Security Improvements
+## Security improvements
 ### KeyDB to Valkey migration  
-We replaced KeyDB with Valkey to resolve the following CVEs:
+Replaced KeyDB with Valkey to resolve the following CVEs:
 - CVE-2025-49844  
 
-This change doesn’t require any configuration change and the service name has been kept unchanged too. For more information about Valkey, see the [Valkey documentation](https://valkey.io/topics/).  
+This change doesn’t require any configuration changes and the service name has not changed. For more information about Valkey, see the [Valkey documentation](https://valkey.io/topics/).  
 
 ### Ruby Rack 
 Updated Ruby rack to v3.2.4 which resolves:
@@ -12,8 +12,8 @@ Updated Ruby rack to v3.2.4 which resolves:
 - CVE-2025-58767  
 
 ## Bug Fixes
-- Fixed an issue which was causing `gather-logs` command to fail with check_version_conflict error ([#4127](https://github.com/chef/chef-server/pull/4127))
-- The command to show the user details is fixed. ([#4132](https://github.com/chef/chef-server/pull/4132))
+- Fixed an issue which was causing the `gather-logs` command to fail with a check_version_conflict error. ([#4127](https://github.com/chef/chef-server/pull/4127))
+- Fixed the command to show the user details. ([#4132](https://github.com/chef/chef-server/pull/4132))
 
 ## Service versions
 This release uses:
