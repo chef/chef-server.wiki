@@ -1,3 +1,6 @@
+### Chef Infra Server 15.10.111
+Released on June 12th, 2026
+
 ### Security improvements
 
 - Updated JWT to 3.2.0 in oc-id and chef-server-ctl to address JWT-related security risk. ([#4193](https://github.com/chef/chef-server/pull/4193))
