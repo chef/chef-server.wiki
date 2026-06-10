@@ -5,7 +5,7 @@ Released on June 12th, 2026
 
 - Updated JWT to 3.2.0 in oc-id and chef-server-ctl to address JWT-related security risk. ([#4193](https://github.com/chef/chef-server/pull/4193))
 - Updated Addressable to 2.9.0 in both oc-id and chef-server-ctl for CVE remediation. ([#4178](https://github.com/chef/chef-server/pull/4178), [#4192](https://github.com/chef/chef-server/pull/4192))
-- Updated Rails from 7.1.5.2 to 7.1.6 to resolve a security-related dependency update failure path. ([#4189](https://github.com/chef/chef-server/pull/4189))
+- Updated Rails from 7.1.5.2 to 7.2.3.1 to resolve a security-related dependency update failure path. ([#4189](https://github.com/chef/chef-server/pull/4189))
 
 ### Bug fixes
 
