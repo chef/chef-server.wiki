@@ -1,5 +1,5 @@
-### Chef Infra Server 15.10.111
-Released on June 12th, 2026
+### Chef Infra Server 15.10.114
+Released on June 25th, 2026
 
 ### Security improvements
 
